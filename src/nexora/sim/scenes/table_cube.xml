@@ -14,6 +14,9 @@
 
   <worldbody>
     <light pos="0 0 3" dir="0 0 -1"/>
+    
+    <!-- Fixed RGB-D camera facing the robot, looking down at the table workspace. -->
+    <camera name="front" pos="0.75 0 1.55" xyaxes="0 1 0 -0.7761 0 0.6306" fovy="58"/>
     <geom name="floor" type="plane" size="3 3 0.1" material="grid"/>
 
     <!-- Table: top surface at z = 0.75 m -->
