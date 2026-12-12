@@ -28,3 +28,4 @@ models/
 .DS_Store
 Thumbs.db
 .vscode/
+third_party/

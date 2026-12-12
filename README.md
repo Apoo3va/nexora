@@ -15,3 +15,7 @@ Both are evaluated on the same simulated pick-and-place tasks (MuJoCo).
 > Simulation only. Robot arm (Franka Panda) used as a development stand-in for a future humanoid.
 
 See `PROJECT_CONTEXT.md` for the full project plan.
+## Third-party assets
+
+- Franka Emika Panda model from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie)
+  (Apache-2.0), downloaded by `scripts/download_assets.py`, not stored in this repo.

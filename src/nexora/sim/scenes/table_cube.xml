@@ -1,6 +1,6 @@
 <!-- Simple test scene. Units: metres, kilograms. World frame: +Z up. -->
 <mujoco model="table_cube">
-  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
 
   <visual>
     <headlight ambient="0.4 0.4 0.4" diffuse="0.6 0.6 0.6"/>
@@ -19,6 +19,10 @@
     <!-- Table: top surface at z = 0.75 m -->
     <body name="table" pos="0 0 0.725">
       <geom name="table_top" type="box" size="0.5 0.4 0.025" rgba="0.6 0.45 0.3 1"/>
+      <geom name="leg_1" type="box" size="0.025 0.025 0.35" pos="0.45 0.35 -0.375" rgba="0.4 0.3 0.2 1"/>
+      <geom name="leg_2" type="box" size="0.025 0.025 0.35" pos="0.45 -0.35 -0.375" rgba="0.4 0.3 0.2 1"/>
+      <geom name="leg_3" type="box" size="0.025 0.025 0.35" pos="-0.45 0.35 -0.375" rgba="0.4 0.3 0.2 1"/>
+      <geom name="leg_4" type="box" size="0.025 0.025 0.35" pos="-0.45 -0.35 -0.375" rgba="0.4 0.3 0.2 1"/>
     </body>
 
     <!-- 5 cm red cube, dropped from 0.2 m above the table -->
