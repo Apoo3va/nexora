@@ -11,6 +11,9 @@ jobs:
     strategy:
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
+    env:
+      MUJOCO_GL: egl
+      PYOPENGL_PLATFORM: egl
 
     steps:
       - name: Check out code
@@ -21,9 +24,12 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Install headless rendering libraries
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri
+
       - name: Install
         run: python -m pip install -e ".[dev]"
-        
+
       - name: Download robot models
         run: python scripts/download_assets.py
 
