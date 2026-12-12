@@ -1,22 +1,32 @@
-"""Watch the Panda pick up the red cube using a scripted (hand-written) controller.
+"""Watch the scripted baseline pick up the red cube and place it on the green target.
 
 Usage:
-    python scripts/demo_pick.py
+    python scripts/demo_pick.py            # seed 0
+    python scripts/demo_pick.py --seed 7   # different cube and target positions
 """
 
+import argparse
 import time
 
 import mujoco.viewer
-import numpy as np
 
 from nexora.control.panda import PandaController
+from nexora.policies.scripted import scripted_pick_place
 from nexora.sim.scenes import load_panda_table
+from nexora.tasks.pick_place import PickPlaceTask
 
 FRAME_EVERY = 8  # physics steps per viewer frame (8 x 2 ms = 16 ms, about 60 fps)
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", type=int, default=0)
+    args = parser.parse_args()
+
     model, data = load_panda_table()
+    task = PickPlaceTask(model, data)
+    task.reset(args.seed)
+
     with mujoco.viewer.launch_passive(model, data) as viewer:
         counter = {"n": 0}
 
@@ -27,20 +37,11 @@ def main() -> None:
                 time.sleep(FRAME_EVERY * model.opt.timestep)  # play in real time
 
         ctrl = PandaController(model, data, on_step=on_step)
-        ctrl.step(500)  # let the cube settle
-        cube = data.body("red_cube").xpos.copy()
+        scripted_pick_place(ctrl, task.cube_position(), task.target_position())
 
-        print("Moving above the cube...")
-        ctrl.move_to(cube + np.array([0.0, 0.0, 0.10]))
-        print("Lowering...")
-        ctrl.move_to(cube)
-        print("Closing gripper...")
-        ctrl.set_gripper(closed=True, duration_s=1.0)
-        print("Lifting...")
-        ctrl.move_to(cube + np.array([0.0, 0.0, 0.15]))
-
-        lifted = data.body("red_cube").xpos[2] - cube[2]
-        print(f"Cube lifted by {lifted * 100:.1f} cm. Close the window to exit.")
+        result = "SUCCESS" if task.is_success() else "FAILED"
+        print(f"{result}: placement error {task.placement_error() * 100:.1f} cm")
+        print("Close the window to exit.")
         while viewer.is_running():
             viewer.sync()
             time.sleep(0.05)
