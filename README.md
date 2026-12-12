@@ -15,6 +15,16 @@ Both are evaluated on the same simulated pick-and-place tasks (MuJoCo).
 > Simulation only. Robot arm (Franka Panda) used as a development stand-in for a future humanoid.
 
 See `PROJECT_CONTEXT.md` for the full project plan.
+## Results so far
+
+| Policy | Task | Episodes | Success rate |
+|---|---|---|---|
+| Scripted baseline (uses true object positions) | Pick-and-place, random cube and target | 50 | 100% |
+
+The scripted baseline is an upper reference: it is given exact object positions by the
+simulator. Vision-based and pretrained-model policies will be compared against it.
+
+Reproduce: `python scripts/evaluate_scripted.py --episodes 50 --seed 0`
 ## Third-party assets
 
 - Franka Emika Panda model from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie)
