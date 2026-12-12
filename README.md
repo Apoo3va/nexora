@@ -2,6 +2,10 @@
 [![CI](https://github.com/Apoo3va/nexora/actions/workflows/ci.yml/badge.svg)](https://github.com/Apoo3va/nexora/actions/workflows/ci.yml)
 **Language-guided robot pick-and-place using pretrained AI models, in simulation.**
 
+<p align="center">
+  <img src="docs/images/pick_place.gif" alt="Franka Panda picking up a red cube and placing it on a green target" width="480">
+</p>
+
 NEXORA compares two ways of controlling a robot with pretrained models:
 
 1. **Modular pipeline:** pretrained vision models find objects from a text instruction,
