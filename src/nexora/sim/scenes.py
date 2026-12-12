@@ -31,6 +31,8 @@ def load_panda_table() -> tuple[mujoco.MjModel, mujoco.MjData]:
         )
     world = mujoco.MjSpec.from_file(str(SCENES_DIR / "table_cube.xml"))
     panda = mujoco.MjSpec.from_file(str(PANDA_XML))
+    # Tool centre point: midway between the fingertips, 10.34 cm below the hand body.
+    panda.body("hand").add_site(name="gripper", pos=[0, 0, 0.1034])
     frame = world.worldbody.add_frame(pos=list(PANDA_BASE_POS))
     world.attach(panda, frame=frame, prefix="panda/")
     model = world.compile()
