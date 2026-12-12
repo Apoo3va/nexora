@@ -27,6 +27,17 @@ See `PROJECT_CONTEXT.md` for the full project plan.
 
 The fixed front camera gives colour and depth. Depth lets a pixel be converted to a
 3D position on the table, which the vision pipeline uses to locate objects.
+
+## Finding objects from text (pretrained, no training)
+
+![Pretrained detector finding the cube and target](docs/images/detections.png)
+
+A pretrained open-vocabulary detector ([OWLv2](https://huggingface.co/google/owlv2-base-patch16-ensemble),
+Apache-2.0) finds objects from text such as "a red cube". The depth image then turns each box
+into a 3D position: about 3 mm from the true position on average over 12 random scenes.
+
+Try it: `python scripts/detect_objects.py --seed 7` (needs `pip install -e ".[vision]"`)
+
 ## Results so far
 
 | Policy | Task | Episodes | Success rate |
