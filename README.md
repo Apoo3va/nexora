@@ -1,0 +1,17 @@
+# NEXORA
+
+**Language-guided robot pick-and-place using pretrained AI models, in simulation.**
+
+NEXORA compares two ways of controlling a robot with pretrained models:
+
+1. **Modular pipeline:** pretrained vision models find objects from a text instruction,
+   then classical planning moves the robot.
+2. **End-to-end model:** a pretrained vision-language-action model (SmolVLA) outputs robot
+   actions directly.
+
+Both are evaluated on the same simulated pick-and-place tasks (MuJoCo).
+
+> **Status:** Project setup. No code, results or demos exist yet.
+> Simulation only. Robot arm (Franka Panda) used as a development stand-in for a future humanoid.
+
+See `PROJECT_CONTEXT.md` for the full project plan.
