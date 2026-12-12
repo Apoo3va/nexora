@@ -24,7 +24,8 @@
       <geom name="leg_3" type="box" size="0.025 0.025 0.35" pos="-0.45 0.35 -0.375" rgba="0.4 0.3 0.2 1"/>
       <geom name="leg_4" type="box" size="0.025 0.025 0.35" pos="-0.45 -0.35 -0.375" rgba="0.4 0.3 0.2 1"/>
     </body>
-
+    <!-- Green target square on the table (visual only, no collision). Moved by the task. -->
+    <site name="target" type="box" pos="0.15 0.2 0.7505" size="0.04 0.04 0.0005" rgba="0.1 0.8 0.2 0.6"/>
     <!-- 5 cm red cube, dropped from 0.2 m above the table -->
     <body name="red_cube" pos="0 0 0.95">
       <freejoint name="red_cube_joint"/>
