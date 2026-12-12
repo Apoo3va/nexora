@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environment
+.venv/
+
+# Tools
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Large generated files (never commit)
+artifacts/
+runs/
+models/
+*.pt
+*.ckpt
+*.safetensors
+*.mp4
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
