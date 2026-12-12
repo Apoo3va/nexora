@@ -40,14 +40,20 @@ Try it: `python scripts/detect_objects.py --seed 7` (needs `pip install -e ".[vi
 
 ## Results so far
 
-| Policy | Task | Episodes | Success rate |
+Pick-and-place with random cube and target positions, 50 episodes per policy (seed 0).
+
+| Policy | Knows object positions? | Success rate (95% CI) | Mean placement error |
 |---|---|---|---|
-| Scripted baseline (uses true object positions) | Pick-and-place, random cube and target | 50 | 100% |
+| Scripted baseline | Yes, exact positions from the simulator | 100% (93-100%) | 5.5 mm |
+| Vision (pretrained OWLv2 + depth) | No, only camera images and text | 100% (93-100%) | 3.4 mm |
 
-The scripted baseline is an upper reference: it is given exact object positions by the
-simulator. Vision-based and pretrained-model policies will be compared against it.
+The vision policy matches the baseline that is given exact positions. This scene is simple
+(one cube, clear colours), so the next step adds distractor objects and random rotations
+to make the comparison more demanding.
 
-Reproduce: `python scripts/evaluate_scripted.py --episodes 50 --seed 0`
+Reproduce:
+`python scripts/evaluate.py --policy scripted --episodes 50`
+`python scripts/evaluate.py --policy vision --episodes 50`
 ## Third-party assets
 
 - Franka Emika Panda model from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie)
