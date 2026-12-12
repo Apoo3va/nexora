@@ -15,6 +15,14 @@ Both are evaluated on the same simulated pick-and-place tasks (MuJoCo).
 > Simulation only. Robot arm (Franka Panda) used as a development stand-in for a future humanoid.
 
 See `PROJECT_CONTEXT.md` for the full project plan.
+## What the robot sees
+
+| Colour camera | Depth camera |
+|---|---|
+| ![Camera colour image](docs/images/camera_rgb.png) | ![Camera depth image](docs/images/camera_depth.png) |
+
+The fixed front camera gives colour and depth. Depth lets a pixel be converted to a
+3D position on the table, which the vision pipeline uses to locate objects.
 ## Results so far
 
 | Policy | Task | Episodes | Success rate |
