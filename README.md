@@ -1,5 +1,5 @@
 # NEXORA
-
+[![CI](https://github.com/Apoo3va/nexora/actions/workflows/ci.yml/badge.svg)](https://github.com/Apoo3va/nexora/actions/workflows/ci.yml)
 **Language-guided robot pick-and-place using pretrained AI models, in simulation.**
 
 NEXORA compares two ways of controlling a robot with pretrained models:
