@@ -22,7 +22,7 @@ pytestmark = pytest.mark.skipif(
 
 
 class FakeDetector:
-    """Returns the true box of the cube and target, or nothing if `blind` is set."""
+    """Returns the true box of the cube to move and the target, or nothing if `blind` is set."""
 
     def __init__(self, task, camera, blind=False):
         self.task, self.camera, self.blind = task, camera, blind
@@ -34,9 +34,10 @@ class FakeDetector:
     def detect(self, rgb, queries):
         if self.blind:
             return {q: None for q in queries}
-        h = CUBE_HALF_SIZE
+        h, yaw = CUBE_HALF_SIZE, self.task.cube_yaw()
+        rot = np.array([[np.cos(yaw), -np.sin(yaw), 0], [np.sin(yaw), np.cos(yaw), 0], [0, 0, 1]])
         cube = [
-            self.task.cube_position() + np.array(s) * h
+            self.task.cube_position() + rot @ (np.array(s) * h)
             for s in itertools.product([-1, 1], repeat=3)
         ]
         half = self.task.model.site("target").size[0]
@@ -48,10 +49,10 @@ class FakeDetector:
         }
 
 
-@pytest.fixture
-def setup():
+@pytest.fixture(params=["easy", "hard"])
+def setup(request):
     model, data = load_panda_table()
-    task = PickPlaceTask(model, data)
+    task = PickPlaceTask(model, data, difficulty=request.param)
     camera = Camera(model, "front")
     yield task, camera
     camera.close()
@@ -64,7 +65,7 @@ def run(task, camera, detector):
         task.data,
         camera,
         detector,
-        "a red cube",
+        f"a {task.object_colour} cube",
         "a green square",
         table_z=TABLE_TOP_Z,
         grasp_depth=CUBE_HALF_SIZE,

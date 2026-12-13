@@ -39,29 +39,31 @@ class OpenVocabDetector:
     def detect(
         self, rgb: np.ndarray, queries: list[str], threshold: float = 0.1
     ) -> dict[str, Detection | None]:
-        """Return the highest-scoring detection for each query (None if below threshold)."""
+        """Return the highest-scoring box for each query (None if below threshold).
+
+        Every box is scored against every query independently. (The library's default
+        post-processing gives each box only its single best label, so two similar queries
+        such as "a blue cube" and "a green square" would compete and one could be lost.)
+        """
         from PIL import Image
 
         image = Image.fromarray(rgb)
         inputs = self.processor(text=[queries], images=image, return_tensors="pt").to(self.device)
         with self._torch.no_grad():
             outputs = self.model(**inputs)
-        # OWLv2 pads images to a square, so boxes are scaled to the longer side.
+        scores = self._torch.sigmoid(outputs.logits[0]).cpu().numpy()  # boxes x queries
+        boxes = outputs.pred_boxes[0].cpu().numpy()  # centre x, centre y, width, height (0-1)
+        # OWLv2 pads images to a square, so boxes are relative to the longer side.
         side = max(image.size)
-        result = self.processor.post_process_grounded_object_detection(
-            outputs=outputs,
-            target_sizes=self._torch.tensor([[side, side]]),
-            threshold=threshold,
-            text_labels=[queries],
-        )[0]
 
-        best: dict[str, Detection | None] = {q: None for q in queries}
-        for box, score, label in zip(
-            result["boxes"], result["scores"], result["text_labels"], strict=True
-        ):
-            score = float(score)
-            current = best[label]
-            if current is None or score > current.score:
-                x0, y0, x1, y1 = (float(v) for v in box)
-                best[label] = Detection(label, score, (x0, y0, x1, y1))
+        best: dict[str, Detection | None] = {}
+        for qi, query in enumerate(queries):
+            i = int(scores[:, qi].argmax())
+            score = float(scores[i, qi])
+            if score < threshold:
+                best[query] = None
+                continue
+            cx, cy, w, h = boxes[i] * side
+            box = (float(cx - w / 2), float(cy - h / 2), float(cx + w / 2), float(cy + h / 2))
+            best[query] = Detection(query, score, box)
         return best

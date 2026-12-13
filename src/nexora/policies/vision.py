@@ -11,7 +11,7 @@ import numpy as np
 
 from nexora.control.panda import PandaController
 from nexora.perception.detector import OpenVocabDetector
-from nexora.perception.localize import locate_object
+from nexora.perception.localize import estimate_yaw, locate_object, top_face_points
 from nexora.policies.scripted import scripted_pick_place
 from nexora.sim.camera import Camera
 
@@ -22,6 +22,8 @@ class VisionResult:
     found_target: bool
     object_estimate: np.ndarray | None = None  # grasp point (metres, world frame)
     target_estimate: np.ndarray | None = None
+    yaw_estimate: float = 0.0  # radians
+    object_score: float = 0.0
     executed: bool = False
 
 
@@ -34,10 +36,12 @@ def vision_pick_place(
     target_query: str,
     table_z: float,
     grasp_depth: float,
+    use_rotation: bool = True,
 ) -> VisionResult:
     """Look, find both objects, then pick and place.
 
     grasp_depth: how far below the object's visible top surface to grasp (metres).
+    use_rotation: turn the gripper to match the object's estimated rotation.
     """
     rgb, depth = camera.render(data)
     found = detector.detect(rgb, [object_query, target_query])
@@ -46,8 +50,12 @@ def vision_pick_place(
     if obj is None or tgt is None:
         return result
 
-    top = locate_object(camera, data, depth, obj.box, table_z)
-    result.object_estimate = top - np.array([0.0, 0.0, grasp_depth])
-    result.target_estimate = locate_object(camera, data, depth, tgt.box, table_z)
-    result.executed = scripted_pick_place(ctrl, result.object_estimate, result.target_estimate)
+    top_face = top_face_points(camera, data, depth, obj.box, table_z)
+    result.object_score = obj.score
+    result.object_estimate = np.median(top_face, axis=0) - np.array([0.0, 0.0, grasp_depth])
+    result.yaw_estimate = estimate_yaw(top_face) if use_rotation else 0.0
+    result.target_estimate = locate_object(camera, data, depth, tgt.box, table_z, flat=True)
+    result.executed = scripted_pick_place(
+        ctrl, result.object_estimate, result.target_estimate, result.yaw_estimate
+    )
     return result

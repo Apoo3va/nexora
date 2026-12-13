@@ -50,7 +50,9 @@ def main() -> None:
         if det is None:
             print(f"'{query}': NOT FOUND")
             continue
-        estimate = locate_object(camera, data, depth, det.box, TABLE_TOP_Z)
+        estimate = locate_object(
+            camera, data, depth, det.box, TABLE_TOP_Z, flat=(query == args.target)
+        )
         error_mm = 1000 * np.linalg.norm(estimate[:2] - truth[query][:2])
         print(
             f"'{query}': score {det.score:.2f}, position "
