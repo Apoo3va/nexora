@@ -4,6 +4,7 @@ Usage:
     python scripts/evaluate.py --policy scripted --difficulty easy
     python scripts/evaluate.py --policy vision --difficulty hard       (needs .[vision])
     python scripts/evaluate.py --policy vision --difficulty hard --no-rotation
+    python scripts/evaluate.py --policy smolvla --checkpoint PATH --difficulty hard  (needs LeRobot)
 
 Writes a JSON report to runs/<policy>_<difficulty>[_norot]_seed<seed>.json
 """
@@ -28,7 +29,9 @@ TARGET_QUERY = "a green square"
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--policy", choices=["scripted", "vision"], default="scripted")
+    parser.add_argument("--policy", choices=["scripted", "vision", "smolvla"], default="scripted")
+    parser.add_argument("--checkpoint", help="fine-tuned SmolVLA folder (for --policy smolvla)")
+    parser.add_argument("--max-seconds", type=float, default=18.0, help="time limit (smolvla)")
     parser.add_argument("--difficulty", choices=DIFFICULTIES, default="easy")
     parser.add_argument("--episodes", type=int, default=50)
     parser.add_argument("--seed", type=int, default=0)
@@ -49,6 +52,13 @@ def main() -> None:
         camera = Camera(model, "front")
         detector = OpenVocabDetector()
         print(f"Detector {detector.model_id} on {detector.device}")
+    elif args.policy == "smolvla":
+        from nexora.policies.smolvla import SmolVLAController
+
+        if not args.checkpoint:
+            parser.error("--policy smolvla needs --checkpoint")
+        vla = SmolVLAController(args.checkpoint, model, data)
+        print(f"SmolVLA from {args.checkpoint} on {vla.device}")
 
     episodes = []
     start = time.time()
@@ -68,6 +78,9 @@ def main() -> None:
         if args.policy == "scripted":
             yaw = task.cube_yaw() if use_rotation else 0.0
             executed = scripted_pick_place(ctrl, task.cube_position(), task.target_position(), yaw)
+        elif args.policy == "smolvla":
+            vla.run_episode(setup.instruction, max_seconds=args.max_seconds)
+            executed = True
         else:
             true_cube, true_target = task.cube_position(), task.target_position()
             vr = vision_pick_place(
@@ -109,6 +122,7 @@ def main() -> None:
         "experiment": f"{args.policy}_{args.difficulty}{'' if use_rotation else '_norot'}"
         f"_seed{args.seed}",
         "policy": args.policy,
+        "checkpoint": args.checkpoint,
         "difficulty": args.difficulty,
         "use_rotation": use_rotation,
         "nexora_version": __version__,
