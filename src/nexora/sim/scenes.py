@@ -33,6 +33,10 @@ def load_panda_table() -> tuple[mujoco.MjModel, mujoco.MjData]:
     panda = mujoco.MjSpec.from_file(str(PANDA_XML))
     # Tool centre point: midway between the fingertips, 10.34 cm below the hand body.
     panda.body("hand").add_site(name="gripper", pos=[0, 0, 0.1034])
+    # Wrist camera on the hand, tilted to see the fingertips and the object being grasped.
+    panda.body("hand").add_camera(
+        name="wrist", pos=[0.1, 0, 0.02], quat=[0, 0.966, 0, 0.259], fovy=70
+    )
     frame = world.worldbody.add_frame(pos=list(PANDA_BASE_POS))
     world.attach(panda, frame=frame, prefix="panda/")
     model = world.compile()
