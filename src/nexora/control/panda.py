@@ -15,8 +15,8 @@ GRIPPER_CLOSED = 0.0
 class PandaController:
     """Moves the gripper to Cartesian targets by solving IK and sending joint position targets.
 
-    The gripper keeps the orientation it had when the controller was created (pointing down
-    from the home pose).
+    The gripper points down (the orientation it had when the controller was created) and can
+    be turned about the vertical axis to line up with an object.
     """
 
     def __init__(self, model: mujoco.MjModel, data: mujoco.MjData, on_step=None) -> None:
@@ -38,10 +38,28 @@ class PandaController:
             if self.on_step is not None:
                 self.on_step()
 
-    def move_to(self, target: np.ndarray, duration_s: float = 1.5, settle_s: float = 0.5) -> bool:
-        """Move the gripper to `target` (metres, world frame) along a smooth joint path."""
+    def grasp_quat(self, yaw: float) -> np.ndarray:
+        """Gripper pointing down, turned by `yaw` radians about the world vertical axis."""
+        turn = np.array([np.cos(yaw / 2), 0.0, 0.0, np.sin(yaw / 2)])
+        quat = np.zeros(4)
+        mujoco.mju_mulQuat(quat, turn, self.down_quat)
+        return quat
+
+    def move_to(
+        self,
+        target: np.ndarray,
+        yaw: float = 0.0,
+        duration_s: float = 1.5,
+        settle_s: float = 0.5,
+    ) -> bool:
+        """Move the gripper to `target` (metres, world frame), turned by `yaw` (radians)."""
         q_goal, ok = solve_ik(
-            self.model, self.data, GRIPPER_SITE, ARM_JOINTS, np.asarray(target), self.down_quat
+            self.model,
+            self.data,
+            GRIPPER_SITE,
+            ARM_JOINTS,
+            np.asarray(target),
+            self.grasp_quat(yaw),
         )
         if not ok:
             return False
