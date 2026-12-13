@@ -3,6 +3,7 @@
 Usage:
     python scripts/record_gif.py --seed 7
     python scripts/record_gif.py --seed 7 --out docs/images/pick_place.gif
+    python scripts/record_gif.py --seed 1 --difficulty hard --out docs/images/pick_place_hard.gif
 
 Renders off-screen, so no viewer window opens.
 """
@@ -16,7 +17,7 @@ from PIL import Image
 from nexora.control.panda import PandaController
 from nexora.policies.scripted import scripted_pick_place
 from nexora.sim.scenes import load_panda_table
-from nexora.tasks.pick_place import PickPlaceTask
+from nexora.tasks.pick_place import DIFFICULTIES, PickPlaceTask
 
 WIDTH, HEIGHT = 480, 360
 FPS = 12
@@ -26,11 +27,13 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--out", default="runs/pick_place.gif")
+    parser.add_argument("--difficulty", choices=DIFFICULTIES, default="easy")
     args = parser.parse_args()
 
     model, data = load_panda_table()
-    task = PickPlaceTask(model, data)
-    task.reset(args.seed)
+    task = PickPlaceTask(model, data, difficulty=args.difficulty)
+    setup = task.reset(args.seed)
+    print(f"Instruction: {setup.instruction}")
 
     renderer = mujoco.Renderer(model, height=HEIGHT, width=WIDTH)
     view = mujoco.MjvCamera()
@@ -50,7 +53,7 @@ def main() -> None:
             frames.append(Image.fromarray(renderer.render()))
 
     ctrl = PandaController(model, data, on_step=capture)
-    scripted_pick_place(ctrl, task.cube_position(), task.target_position())
+    scripted_pick_place(ctrl, task.cube_position(), task.target_position(), task.cube_yaw())
     renderer.close()
 
     out = Path(args.out)

@@ -40,20 +40,36 @@ Try it: `python scripts/detect_objects.py --seed 7` (needs `pip install -e ".[vi
 
 ## Results so far
 
-Pick-and-place with random cube and target positions, 50 episodes per policy (seed 0).
+50 episodes per row. **Easy**: one red cube. **Hard**: red, blue and yellow cubes, all randomly
+rotated, and the instruction names one at random ("put the blue cube on the green square").
 
-| Policy | Knows object positions? | Success rate (95% CI) | Mean placement error |
-|---|---|---|---|
-| Scripted baseline | Yes, exact positions from the simulator | 100% (93-100%) | 5.5 mm |
-| Vision (pretrained OWLv2 + depth) | No, only camera images and text | 100% (93-100%) | 3.4 mm |
+| Policy | Scene | Seeds | Success rate (95% CI) | Mean placement error |
+|---|---|---|---|---|
+| Scripted (given exact positions) | Easy | 0-49 | 100% (93-100%) | 5.5 mm |
+| Scripted (given exact positions) | Hard | 0-49 | 100% (93-100%) | 5.5 mm |
+| **Vision (pretrained OWLv2 + depth)** | Easy | 0-49 | 100% (93-100%) | 3.0 mm |
+| **Vision (pretrained OWLv2 + depth)** | Hard | 0-49 | 100% (93-100%) | 2.7 mm |
+| **Vision (pretrained OWLv2 + depth)** | Hard | 1000-1049 (held out) | 100% (93-100%) | 2.8 mm |
 
-The vision policy matches the baseline that is given exact positions. This scene is simple
-(one cube, clear colours), so the next step adds distractor objects and random rotations
-to make the comparison more demanding.
+<p align="center">
+  <img src="docs/images/pick_place_hard.gif" alt="Panda picking the blue cube from three rotated cubes" width="480">
+</p>
 
-Reproduce:
-`python scripts/evaluate.py --policy scripted --episodes 50`
-`python scripts/evaluate.py --policy vision --episodes 50`
+**Ablation: does turning the gripper matter?** Without matching the cube's rotation, success on
+the hard scenes drops to **88%** for both policies (scripted 88%, vision 88%). Estimating
+rotation from the depth image recovers the full 100%.
+
+**What went wrong on the way (and was fixed):**
+- OWLv2's default post-processing gives each box only its single best label. The slightly
+  bluish green target was labelled "a blue cube", so the target was lost. Fix: score every
+  query independently.
+- A cube next to the target sometimes fell inside the target's box and was mistaken for it.
+  Fix: treat the target as flat and use only pixels at table height.
+
+Both fixes were found on seeds 0-49, so the final system was also tested on unseen seeds
+1000-1049 to check it was not tuned to those scenes.
+
+Reproduce: `python scripts/evaluate.py --policy vision --difficulty hard --seed 1000`
 ## Third-party assets
 
 - Franka Emika Panda model from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie)
