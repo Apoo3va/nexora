@@ -52,6 +52,11 @@ depth image recovers the full 100%.
 Both fixes were found by studying seeds 0-49, so the final system was also tested on unseen
 seeds 1000-1049 to check it was not tuned to those scenes.
 
+Reproduce: `python scripts/evaluate.py --policy vision --difficulty hard --seed 1000`
+
+Full per-episode reports (seed, instruction, success, error, software versions) are in
+[`docs/results/`](docs/results/).
+
 ## How it works
 
 | Step | What happens | Code |
@@ -86,7 +91,7 @@ python -m venv .venv
 .venv\Scripts\activate             # Windows (macOS/Linux: source .venv/bin/activate)
 python -m pip install -e ".[dev,vision]"
 python scripts/download_assets.py  # Franka Panda model (~44 MB)
-pytest                             # 37 tests (2 slow model tests skipped by default)
+pytest                             # 38 tests (2 slow model tests skipped by default)
 ```
 
 Try it:
@@ -105,20 +110,22 @@ detection); no GPU is needed.
 
 ```text
 src/nexora/
-  sim/          MuJoCo scenes, camera rendering, pixel <-> 3D conversion
+  sim/          MuJoCo scenes, cameras, pixel <-> 3D conversion
   tasks/        pick-and-place task: seeded scene layout and success check
   perception/   pretrained detector and 3D localization from depth
   control/      inverse kinematics and Panda controller
-  policies/     scripted baseline and vision-based policy
-scripts/        demos, evaluation, image and GIF recording
+  policies/     scripted baseline, vision-based policy, SmolVLA controller
+  data/         demonstration recorder (for training SmolVLA)
+scripts/        demos, evaluation, recording, dataset conversion, images and GIFs
 tests/          unit and integration tests (run in CI on every push)
+docs/           images and evaluation reports
 ```
 
 ## Limitations
 
 - Simulation only: no physical robot has been tested.
 - Simple objects (coloured cubes) and a fixed, known camera.
-- One camera view: objects hidden behind others cannot be found.
+- One camera view for the vision pipeline: objects hidden behind others cannot be found.
 - The scripted motion is open-loop: it does not re-check the scene after grasping.
 
 ## Third-party assets
