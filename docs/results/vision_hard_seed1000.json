@@ -1,0 +1,970 @@
+{
+  "experiment": "vision_hard_seed1000",
+  "policy": "vision",
+  "difficulty": "hard",
+  "use_rotation": true,
+  "nexora_version": "0.1.0",
+  "mujoco_version": "4.1.0",
+  "python": "3.13.5",
+  "episodes": 50,
+  "successes": 50,
+  "success_rate": 1.0,
+  "success_rate_95ci": [
+    0.929,
+    1.0
+  ],
+  "mean_placement_error_m": 0.0029,
+  "wall_time_s": 261.7,
+  "results": [
+    {
+      "seed": 1000,
+      "instruction": "put the red cube on the green square",
+      "cube_xy": [
+        0.151,
+        -0.0145
+      ],
+      "cube_yaw_deg": -26.7,
+      "target_xy": [
+        0.0475,
+        0.242
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0025,
+      "target_estimate_error_m": 0.0054,
+      "success": true,
+      "placement_error_m": 0.0009
+    },
+    {
+      "seed": 1001,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.246,
+        0.1326
+      ],
+      "cube_yaw_deg": -22.2,
+      "target_xy": [
+        0.0901,
+        0.2066
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0029,
+      "target_estimate_error_m": 0.0038,
+      "success": true,
+      "placement_error_m": 0.0019
+    },
+    {
+      "seed": 1002,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.0843,
+        0.0274
+      ],
+      "cube_yaw_deg": -28.1,
+      "target_xy": [
+        0.0708,
+        -0.234
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0013,
+      "target_estimate_error_m": 0.0036,
+      "success": true,
+      "placement_error_m": 0.0032
+    },
+    {
+      "seed": 1003,
+      "instruction": "put the red cube on the green square",
+      "cube_xy": [
+        0.0642,
+        -0.0027
+      ],
+      "cube_yaw_deg": 14.5,
+      "target_xy": [
+        0.0543,
+        -0.1796
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0027,
+      "target_estimate_error_m": 0.0041,
+      "success": true,
+      "placement_error_m": 0.001
+    },
+    {
+      "seed": 1004,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.1401,
+        -0.1129
+      ],
+      "cube_yaw_deg": 29.2,
+      "target_xy": [
+        0.0101,
+        -0.0042
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.002,
+      "target_estimate_error_m": 0.0019,
+      "success": true,
+      "placement_error_m": 0.0053
+    },
+    {
+      "seed": 1005,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.2087,
+        0.2384
+      ],
+      "cube_yaw_deg": -30.4,
+      "target_xy": [
+        0.1669,
+        -0.0019
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.002,
+      "target_estimate_error_m": 0.0041,
+      "success": true,
+      "placement_error_m": 0.004
+    },
+    {
+      "seed": 1006,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.1687,
+        -0.0055
+      ],
+      "cube_yaw_deg": 32.7,
+      "target_xy": [
+        0.0997,
+        0.1937
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0015,
+      "target_estimate_error_m": 0.0028,
+      "success": true,
+      "placement_error_m": 0.003
+    },
+    {
+      "seed": 1007,
+      "instruction": "put the red cube on the green square",
+      "cube_xy": [
+        0.204,
+        0.0715
+      ],
+      "cube_yaw_deg": -27.3,
+      "target_xy": [
+        0.1514,
+        -0.1358
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0014,
+      "target_estimate_error_m": 0.0041,
+      "success": true,
+      "placement_error_m": 0.0017
+    },
+    {
+      "seed": 1008,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.2458,
+        0.1721
+      ],
+      "cube_yaw_deg": -9.1,
+      "target_xy": [
+        0.1049,
+        0.1728
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0031,
+      "target_estimate_error_m": 0.0052,
+      "success": true,
+      "placement_error_m": 0.0017
+    },
+    {
+      "seed": 1009,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.0381,
+        0.216
+      ],
+      "cube_yaw_deg": -39.9,
+      "target_xy": [
+        0.189,
+        -0.1141
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0031,
+      "target_estimate_error_m": 0.0057,
+      "success": true,
+      "placement_error_m": 0.0016
+    },
+    {
+      "seed": 1010,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.1412,
+        -0.208
+      ],
+      "cube_yaw_deg": 13.2,
+      "target_xy": [
+        0.01,
+        0.2455
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0037,
+      "target_estimate_error_m": 0.0044,
+      "success": true,
+      "placement_error_m": 0.0089
+    },
+    {
+      "seed": 1011,
+      "instruction": "put the red cube on the green square",
+      "cube_xy": [
+        0.1408,
+        -0.1437
+      ],
+      "cube_yaw_deg": -37.6,
+      "target_xy": [
+        0.1223,
+        0.0856
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0013,
+      "target_estimate_error_m": 0.0047,
+      "success": true,
+      "placement_error_m": 0.0018
+    },
+    {
+      "seed": 1012,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.033,
+        0.2453
+      ],
+      "cube_yaw_deg": 18.0,
+      "target_xy": [
+        0.2233,
+        -0.0063
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0017,
+      "target_estimate_error_m": 0.0039,
+      "success": true,
+      "placement_error_m": 0.0043
+    },
+    {
+      "seed": 1013,
+      "instruction": "put the red cube on the green square",
+      "cube_xy": [
+        0.0197,
+        0.0863
+      ],
+      "cube_yaw_deg": -4.7,
+      "target_xy": [
+        0.124,
+        -0.2085
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0049,
+      "target_estimate_error_m": 0.003,
+      "success": true,
+      "placement_error_m": 0.0031
+    },
+    {
+      "seed": 1014,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.1278,
+        -0.1335
+      ],
+      "cube_yaw_deg": 30.9,
+      "target_xy": [
+        0.2493,
+        -0.1032
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0026,
+      "target_estimate_error_m": 0.003,
+      "success": true,
+      "placement_error_m": 0.0027
+    },
+    {
+      "seed": 1015,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.0076,
+        -0.1767
+      ],
+      "cube_yaw_deg": -13.4,
+      "target_xy": [
+        0.2356,
+        0.1096
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0036,
+      "target_estimate_error_m": 0.0054,
+      "success": true,
+      "placement_error_m": 0.0023
+    },
+    {
+      "seed": 1016,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.2343,
+        0.0389
+      ],
+      "cube_yaw_deg": 18.0,
+      "target_xy": [
+        0.2206,
+        0.1951
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.002,
+      "target_estimate_error_m": 0.0045,
+      "success": true,
+      "placement_error_m": 0.0024
+    },
+    {
+      "seed": 1017,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.1176,
+        -0.0925
+      ],
+      "cube_yaw_deg": -31.4,
+      "target_xy": [
+        0.0756,
+        0.196
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0032,
+      "target_estimate_error_m": 0.0024,
+      "success": true,
+      "placement_error_m": 0.0022
+    },
+    {
+      "seed": 1018,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.1498,
+        -0.0076
+      ],
+      "cube_yaw_deg": 13.6,
+      "target_xy": [
+        0.0207,
+        0.0781
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0036,
+      "target_estimate_error_m": 0.006,
+      "success": true,
+      "placement_error_m": 0.0045
+    },
+    {
+      "seed": 1019,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.0531,
+        0.1024
+      ],
+      "cube_yaw_deg": -20.8,
+      "target_xy": [
+        0.2317,
+        -0.1957
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0042,
+      "target_estimate_error_m": 0.0028,
+      "success": true,
+      "placement_error_m": 0.0037
+    },
+    {
+      "seed": 1020,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.1358,
+        0.1014
+      ],
+      "cube_yaw_deg": -9.0,
+      "target_xy": [
+        0.0071,
+        0.1932
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0034,
+      "target_estimate_error_m": 0.0054,
+      "success": true,
+      "placement_error_m": 0.0006
+    },
+    {
+      "seed": 1021,
+      "instruction": "put the red cube on the green square",
+      "cube_xy": [
+        0.0202,
+        0.2457
+      ],
+      "cube_yaw_deg": -34.8,
+      "target_xy": [
+        0.1314,
+        -0.109
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0027,
+      "target_estimate_error_m": 0.0039,
+      "success": true,
+      "placement_error_m": 0.0049
+    },
+    {
+      "seed": 1022,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.095,
+        -0.1808
+      ],
+      "cube_yaw_deg": 22.6,
+      "target_xy": [
+        0.239,
+        0.1356
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0028,
+      "target_estimate_error_m": 0.0047,
+      "success": true,
+      "placement_error_m": 0.0045
+    },
+    {
+      "seed": 1023,
+      "instruction": "put the red cube on the green square",
+      "cube_xy": [
+        0.2265,
+        0.2048
+      ],
+      "cube_yaw_deg": 22.2,
+      "target_xy": [
+        0.0934,
+        -0.1692
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0023,
+      "target_estimate_error_m": 0.0028,
+      "success": true,
+      "placement_error_m": 0.0015
+    },
+    {
+      "seed": 1024,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.1559,
+        -0.229
+      ],
+      "cube_yaw_deg": 34.8,
+      "target_xy": [
+        0.2105,
+        -0.0395
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0032,
+      "target_estimate_error_m": 0.0033,
+      "success": true,
+      "placement_error_m": 0.0029
+    },
+    {
+      "seed": 1025,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.2106,
+        -0.003
+      ],
+      "cube_yaw_deg": 44.5,
+      "target_xy": [
+        0.0307,
+        -0.0922
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0026,
+      "target_estimate_error_m": 0.0048,
+      "success": true,
+      "placement_error_m": 0.0019
+    },
+    {
+      "seed": 1026,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.1425,
+        -0.0044
+      ],
+      "cube_yaw_deg": -6.0,
+      "target_xy": [
+        0.2343,
+        -0.2015
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0026,
+      "target_estimate_error_m": 0.0027,
+      "success": true,
+      "placement_error_m": 0.0035
+    },
+    {
+      "seed": 1027,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.2265,
+        0.2459
+      ],
+      "cube_yaw_deg": -12.7,
+      "target_xy": [
+        0.2015,
+        0.1161
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0023,
+      "target_estimate_error_m": 0.0049,
+      "success": true,
+      "placement_error_m": 0.0027
+    },
+    {
+      "seed": 1028,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.2095,
+        -0.0127
+      ],
+      "cube_yaw_deg": 43.7,
+      "target_xy": [
+        0.1002,
+        -0.1133
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0013,
+      "target_estimate_error_m": 0.0052,
+      "success": true,
+      "placement_error_m": 0.0022
+    },
+    {
+      "seed": 1029,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.0921,
+        -0.0048
+      ],
+      "cube_yaw_deg": 3.3,
+      "target_xy": [
+        0.191,
+        0.1854
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0027,
+      "target_estimate_error_m": 0.0046,
+      "success": true,
+      "placement_error_m": 0.002
+    },
+    {
+      "seed": 1030,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.2477,
+        0.0973
+      ],
+      "cube_yaw_deg": -18.4,
+      "target_xy": [
+        0.0728,
+        -0.1579
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0012,
+      "target_estimate_error_m": 0.0052,
+      "success": true,
+      "placement_error_m": 0.0012
+    },
+    {
+      "seed": 1031,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.0022,
+        -0.1389
+      ],
+      "cube_yaw_deg": -31.0,
+      "target_xy": [
+        0.0716,
+        0.2163
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0022,
+      "target_estimate_error_m": 0.0046,
+      "success": true,
+      "placement_error_m": 0.0025
+    },
+    {
+      "seed": 1032,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.1504,
+        -0.0701
+      ],
+      "cube_yaw_deg": -41.9,
+      "target_xy": [
+        0.0116,
+        -0.0103
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0031,
+      "target_estimate_error_m": 0.0041,
+      "success": true,
+      "placement_error_m": 0.0014
+    },
+    {
+      "seed": 1033,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.1513,
+        -0.106
+      ],
+      "cube_yaw_deg": -9.3,
+      "target_xy": [
+        0.0354,
+        0.2258
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0022,
+      "target_estimate_error_m": 0.0041,
+      "success": true,
+      "placement_error_m": 0.001
+    },
+    {
+      "seed": 1034,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.2109,
+        -0.1795
+      ],
+      "cube_yaw_deg": -37.1,
+      "target_xy": [
+        0.227,
+        0.2271
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0024,
+      "target_estimate_error_m": 0.0055,
+      "success": true,
+      "placement_error_m": 0.001
+    },
+    {
+      "seed": 1035,
+      "instruction": "put the red cube on the green square",
+      "cube_xy": [
+        0.095,
+        0.1447
+      ],
+      "cube_yaw_deg": 39.9,
+      "target_xy": [
+        0.2338,
+        0.0309
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0028,
+      "target_estimate_error_m": 0.0065,
+      "success": true,
+      "placement_error_m": 0.002
+    },
+    {
+      "seed": 1036,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.0675,
+        -0.0643
+      ],
+      "cube_yaw_deg": -35.0,
+      "target_xy": [
+        0.1268,
+        -0.2347
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0025,
+      "target_estimate_error_m": 0.0057,
+      "success": true,
+      "placement_error_m": 0.0052
+    },
+    {
+      "seed": 1037,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.1448,
+        0.1279
+      ],
+      "cube_yaw_deg": 35.9,
+      "target_xy": [
+        0.2296,
+        0.2496
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.003,
+      "target_estimate_error_m": 0.0056,
+      "success": true,
+      "placement_error_m": 0.0007
+    },
+    {
+      "seed": 1038,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.1393,
+        0.0615
+      ],
+      "cube_yaw_deg": 22.5,
+      "target_xy": [
+        0.0553,
+        -0.1831
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0027,
+      "target_estimate_error_m": 0.0064,
+      "success": true,
+      "placement_error_m": 0.0034
+    },
+    {
+      "seed": 1039,
+      "instruction": "put the blue cube on the green square",
+      "cube_xy": [
+        0.1747,
+        0.1928
+      ],
+      "cube_yaw_deg": 15.1,
+      "target_xy": [
+        0.0339,
+        0.0604
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0013,
+      "target_estimate_error_m": 0.0105,
+      "success": true,
+      "placement_error_m": 0.0088
+    },
+    {
+      "seed": 1040,
+      "instruction": "put the red cube on the green square",
+      "cube_xy": [
+        0.1954,
+        0.1058
+      ],
+      "cube_yaw_deg": 16.4,
+      "target_xy": [
+        0.0159,
+        -0.2306
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.002,
+      "target_estimate_error_m": 0.003,
+      "success": true,
+      "placement_error_m": 0.0032
+    },
+    {
+      "seed": 1041,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.1916,
+        -0.1383
+      ],
+      "cube_yaw_deg": 35.0,
+      "target_xy": [
+        0.0813,
+        -0.1986
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0032,
+      "target_estimate_error_m": 0.0028,
+      "success": true,
+      "placement_error_m": 0.0054
+    },
+    {
+      "seed": 1042,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.2223,
+        0.1978
+      ],
+      "cube_yaw_deg": -38.8,
+      "target_xy": [
+        0.101,
+        0.1747
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0014,
+      "target_estimate_error_m": 0.0054,
+      "success": true,
+      "placement_error_m": 0.0024
+    },
+    {
+      "seed": 1043,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.2086,
+        -0.0625
+      ],
+      "cube_yaw_deg": 21.4,
+      "target_xy": [
+        0.0511,
+        0.1654
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.002,
+      "target_estimate_error_m": 0.0052,
+      "success": true,
+      "placement_error_m": 0.0055
+    },
+    {
+      "seed": 1044,
+      "instruction": "put the red cube on the green square",
+      "cube_xy": [
+        0.2146,
+        -0.234
+      ],
+      "cube_yaw_deg": 38.2,
+      "target_xy": [
+        0.1429,
+        0.0677
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0014,
+      "target_estimate_error_m": 0.0044,
+      "success": true,
+      "placement_error_m": 0.0018
+    },
+    {
+      "seed": 1045,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.0271,
+        -0.2048
+      ],
+      "cube_yaw_deg": 8.8,
+      "target_xy": [
+        0.0045,
+        0.2409
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0041,
+      "target_estimate_error_m": 0.0058,
+      "success": true,
+      "placement_error_m": 0.0038
+    },
+    {
+      "seed": 1046,
+      "instruction": "put the red cube on the green square",
+      "cube_xy": [
+        0.2033,
+        0.0775
+      ],
+      "cube_yaw_deg": -2.8,
+      "target_xy": [
+        0.0842,
+        -0.169
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0021,
+      "target_estimate_error_m": 0.0029,
+      "success": true,
+      "placement_error_m": 0.0023
+    },
+    {
+      "seed": 1047,
+      "instruction": "put the red cube on the green square",
+      "cube_xy": [
+        0.1063,
+        -0.0854
+      ],
+      "cube_yaw_deg": 6.4,
+      "target_xy": [
+        0.2225,
+        -0.2078
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0036,
+      "target_estimate_error_m": 0.0043,
+      "success": true,
+      "placement_error_m": 0.0014
+    },
+    {
+      "seed": 1048,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.0057,
+        -0.0571
+      ],
+      "cube_yaw_deg": -14.9,
+      "target_xy": [
+        0.2224,
+        0.1492
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0021,
+      "target_estimate_error_m": 0.0044,
+      "success": true,
+      "placement_error_m": 0.002
+    },
+    {
+      "seed": 1049,
+      "instruction": "put the yellow cube on the green square",
+      "cube_xy": [
+        0.2301,
+        0.1264
+      ],
+      "cube_yaw_deg": -15.4,
+      "target_xy": [
+        0.2073,
+        -0.1025
+      ],
+      "found_object": true,
+      "found_target": true,
+      "object_estimate_error_m": 0.0024,
+      "target_estimate_error_m": 0.0035,
+      "success": true,
+      "placement_error_m": 0.0023
+    }
+  ]
+}
