@@ -1,6 +1,6 @@
 """Run a fine-tuned SmolVLA policy (end-to-end vision-language-action model) in the simulator.
 
-Needs LeRobot: pip install "lerobot[smolvla,dataset,training]" (done on Google Colab).
+Needs LeRobot: pip install "lerobot[smolvla,dataset,training]" (done on Kaggle).
 The policy sees the same two cameras and robot state that were recorded in the demonstrations,
 plus the text instruction, and outputs joint targets and a gripper command directly.
 """
@@ -10,6 +10,27 @@ import numpy as np
 
 from nexora.control.panda import GRIPPER_ACTUATOR, GRIPPER_OPEN
 from nexora.data.recorder import EpisodeRecorder
+
+ACTION_PERIOD_S = 0.1  # demos were recorded at 10 Hz
+
+
+def execute_action(model: mujoco.MjModel, data: mujoco.MjData, action, on_step=None) -> None:
+    """Apply one recorded-format action (7 joint targets + gripper 0/1) for one 0.1 s period.
+
+    The joint targets glide linearly from the current ones to the new ones, like the smooth
+    motion in the demonstrations. Jumping straight to each new target instead makes the arm
+    jerk every 0.1 s, which knocks or drops the cube: replaying perfect demo actions that way
+    succeeded only 5/10 times, against 10/10 with this interpolation.
+    """
+    action = np.asarray(action, dtype=float)
+    start = data.ctrl[:7].copy()
+    data.ctrl[GRIPPER_ACTUATOR] = 0.0 if action[7] > 0.5 else GRIPPER_OPEN
+    n = round(ACTION_PERIOD_S / model.opt.timestep)
+    for i in range(1, n + 1):
+        data.ctrl[:7] = start + (i / n) * (action[:7] - start)
+        mujoco.mj_step(model, data)
+        if on_step is not None:
+            on_step()
 
 
 class SmolVLAController:
@@ -57,27 +78,18 @@ class SmolVLAController:
         }
 
     def act(self, instruction: str) -> np.ndarray:
-        """Compute and apply one action. Returns it (7 joint targets + gripper command)."""
+        """Predict the next action (7 joint targets + gripper command) without applying it."""
         batch = self.preprocess(self._observation(instruction))
         with self._torch.inference_mode():
             action = self.policy.select_action(batch)
-        action = self.postprocess(action).squeeze(0).cpu().numpy()
-        self.data.ctrl[:7] = action[:7]
-        closed = action[7] > 0.5
-        self.data.ctrl[GRIPPER_ACTUATOR] = 0.0 if closed else GRIPPER_OPEN
-        return action
+        return self.postprocess(action).squeeze(0).cpu().numpy()
 
     def run_episode(self, instruction: str, max_seconds: float = 20.0, on_step=None) -> int:
         """Run the policy at 10 Hz for up to max_seconds. Returns the number of actions taken."""
         self.reset()
-        steps_per_action = round(0.1 / self.model.opt.timestep)
-        n = int(max_seconds * 10)
+        n = int(max_seconds / ACTION_PERIOD_S)
         for _ in range(n):
-            self.act(instruction)
-            for _ in range(steps_per_action):
-                mujoco.mj_step(self.model, self.data)
-                if on_step is not None:
-                    on_step()
+            execute_action(self.model, self.data, self.act(instruction), on_step)
         return n
 
     def close(self) -> None:

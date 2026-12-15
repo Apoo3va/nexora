@@ -1,10 +1,6 @@
 """Convert recorded NEXORA demonstrations (.npz + .json) into a LeRobot dataset.
 
-Run this where LeRobot is installed (for example Google Colab), not in the main NEXORA env:
-    pip install "lerobot[smolvla,dataset,training]"
-    python scripts/convert_to_lerobot.py --demos runs/demos --out lerobot_data/nexora_pick_place
-
-The dataset is written locally; nothing is uploaded.
+Run this where LeRobot is installed (for example a Kaggle notebook), not in the main NEXORA env:
 """
 
 import argparse
