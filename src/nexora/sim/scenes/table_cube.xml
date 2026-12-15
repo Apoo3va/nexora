@@ -13,7 +13,7 @@
   </asset>
 
   <worldbody>
-    <light pos="0 0 3" dir="0 0 -1"/>
+    <light name="top_light" pos="0 0 3" dir="0 0 -1"/>
 
     <!-- Fixed RGB-D camera facing the robot, looking down at the table workspace. -->
     <camera name="front" pos="0.75 0 1.55" xyaxes="0 1 0 -0.7761 0 0.6306" fovy="58"/>
@@ -45,6 +45,27 @@
     <body name="yellow_cube" pos="2.5 -0.5 0.025">
       <freejoint name="yellow_cube_joint"/>
       <geom name="yellow_cube" type="box" size="0.025 0.025 0.025" mass="0.1" rgba="0.95 0.85 0.1 1"/>
+    </body>
+
+    <!-- Colours never used in training demos ("colours" variation). Parked unless placed. -->
+    <body name="purple_cube" pos="2.5 0.2 0.025">
+      <freejoint name="purple_cube_joint"/>
+      <geom name="purple_cube" type="box" size="0.025 0.025 0.025" mass="0.1" rgba="0.55 0.15 0.75 1"/>
+    </body>
+    <body name="orange_cube" pos="2.5 -0.2 0.025">
+      <freejoint name="orange_cube_joint"/>
+      <geom name="orange_cube" type="box" size="0.025 0.025 0.025" mass="0.1" rgba="1.0 0.5 0.05 1"/>
+    </body>
+
+    <!-- Look-alike distractors ("distractors" variation): a green ball that resembles the
+         target colour, and a cylinder recoloured to match the cube to pick. -->
+    <body name="green_ball" pos="2.8 0.5 0.025">
+      <freejoint name="green_ball_joint"/>
+      <geom name="green_ball" type="sphere" size="0.025" mass="0.1" rgba="0.1 0.8 0.2 1"/>
+    </body>
+    <body name="decoy_cylinder" pos="2.8 -0.5 0.03">
+      <freejoint name="decoy_cylinder_joint"/>
+      <geom name="decoy_cylinder" type="cylinder" size="0.02 0.03" mass="0.1" rgba="0.5 0.5 0.5 1"/>
     </body>
   </worldbody>
 </mujoco>

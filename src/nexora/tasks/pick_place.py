@@ -1,9 +1,16 @@
 """Pick-and-place task: move the named cube onto the green target square.
 
-Two difficulty levels:
+Difficulty levels:
 - easy: only the red cube is on the table, unrotated.
 - hard: red, blue and yellow cubes are all on the table, each randomly rotated, and the
   cube to move is chosen at random. A policy must pick the right one from its description.
+
+Generalisation variations. Each uses exactly the same cube and target layout as `hard` for the
+same seed, then changes one thing, so results can be compared scene by scene:
+- distractors: adds a green ball (same colour as the target) and a cylinder painted the same
+  colour as the cube to move.
+- lighting: random light brightness, direction and colour tint.
+- colours: the cube to move is purple or orange, colours never used in the training demos.
 
 All positions are in metres, world frame (+Z up). The table top is at z = 0.75 m.
 """
@@ -16,7 +23,23 @@ import numpy as np
 TABLE_TOP_Z = 0.75
 CUBE_HALF_SIZE = 0.025
 CUBE_COLOURS = ("red", "blue", "yellow")
-DIFFICULTIES = ("easy", "hard")
+UNSEEN_COLOURS = ("purple", "orange")
+ALL_CUBE_COLOURS = CUBE_COLOURS + UNSEEN_COLOURS
+VARIATIONS = ("distractors", "lighting", "colours")
+DIFFICULTIES = ("easy", "hard") + VARIATIONS
+DISTRACTORS = ("green_ball", "decoy_cylinder")
+DISTRACTOR_HALF_HEIGHT = {"green_ball": 0.025, "decoy_cylinder": 0.03}
+CUBE_RGBA = {
+    "red": (0.9, 0.1, 0.1, 1),
+    "blue": (0.1, 0.25, 0.9, 1),
+    "yellow": (0.95, 0.85, 0.1, 1),
+    "purple": (0.55, 0.15, 0.75, 1),
+    "orange": (1.0, 0.5, 0.05, 1),
+}
+
+# Lighting from table_cube.xml (top light diffuse and direction, headlight ambient and diffuse).
+# Kept here because the lighting variation changes the model in place.
+DEFAULT_LIGHTING = ((0.7, 0.7, 0.7), (0.0, 0.0, -1.0), (0.4, 0.4, 0.4), (0.6, 0.6, 0.6))
 
 # Region of the table where cubes and target are placed (reachable by the Panda).
 SPAWN_X = (0.0, 0.25)
@@ -56,10 +79,13 @@ class PickPlaceTask:
         self.data = data
         self.difficulty = difficulty
         self.object_colour = "red"
-        self._joints = {c: model.joint(f"{c}_cube_joint") for c in CUBE_COLOURS}
-        self._parked = {c: model.body(f"{c}_cube").pos.copy() for c in CUBE_COLOURS}
+        names = [f"{c}_cube" for c in ALL_CUBE_COLOURS] + list(DISTRACTORS)
+        self._joints = {n: model.joint(f"{n}_joint") for n in names}
+        self._parked = {n: model.body(n).pos.copy() for n in names}
         self._target_id = model.site("target").id
         self._home_key = model.key("panda/home").id
+        self._decoy_geom = model.geom("decoy_cylinder").id
+        self._light = model.light("top_light").id
 
     @property
     def object_body(self) -> str:
@@ -72,12 +98,27 @@ class PickPlaceTask:
             if all(np.linalg.norm(xy - p) >= d for p, d in avoid):
                 return xy
 
-    def _set_cube(self, colour: str, pos: np.ndarray, yaw: float) -> None:
-        joint = self._joints[colour]
+    def _set_body(self, name: str, pos: np.ndarray, yaw: float) -> None:
+        joint = self._joints[name]
         q, v = joint.qposadr[0], joint.dofadr[0]
         self.data.qpos[q : q + 3] = pos
         self.data.qpos[q + 3 : q + 7] = [np.cos(yaw / 2), 0.0, 0.0, np.sin(yaw / 2)]
         self.data.qvel[v : v + 6] = 0.0
+
+    def _set_lighting(self, rng: np.random.Generator | None) -> None:
+        """Restore default lighting, or draw a random one when given a generator."""
+        diffuse, direction, ambient, head_diffuse = (np.array(x) for x in DEFAULT_LIGHTING)
+        if rng is not None:
+            tint = rng.uniform(0.75, 1.0, size=3)  # uneven RGB = warm or cool light
+            diffuse = diffuse * rng.uniform(0.3, 1.6) * tint
+            tilt = rng.uniform(-0.6, 0.6, size=2)
+            direction = np.array([tilt[0], tilt[1], -1.0]) / np.linalg.norm([*tilt, 1.0])
+            ambient = ambient * rng.uniform(0.3, 1.5) * tint
+            head_diffuse = head_diffuse * rng.uniform(0.3, 1.5) * tint
+        self.model.light_diffuse[self._light] = diffuse
+        self.model.light_dir[self._light] = direction
+        self.model.vis.headlight.ambient[:] = ambient
+        self.model.vis.headlight.diffuse[:] = head_diffuse
 
     def reset(self, seed: int) -> EpisodeSetup:
         """Reset the robot to home and lay out cubes and target from a seeded random draw."""
@@ -85,6 +126,7 @@ class PickPlaceTask:
         mujoco.mj_resetDataKeyframe(self.model, self.data, self._home_key)
         cube_z = TABLE_TOP_Z + CUBE_HALF_SIZE
 
+        # Same random draws as `hard` for every level except easy, so layouts match by seed.
         if self.difficulty == "easy":
             self.object_colour = "red"
             on_table = ["red"]
@@ -95,7 +137,7 @@ class PickPlaceTask:
         placed: dict[str, tuple[np.ndarray, float]] = {}
         for colour in on_table:
             xy = self._sample_xy(rng, [(p, MIN_CUBE_CUBE_DISTANCE) for p, _ in placed.values()])
-            yaw = float(rng.uniform(-np.pi / 4, np.pi / 4)) if self.difficulty == "hard" else 0.0
+            yaw = float(rng.uniform(-np.pi / 4, np.pi / 4)) if self.difficulty != "easy" else 0.0
             placed[colour] = (xy, yaw)
         avoid = [
             (xy, MIN_CUBE_TARGET_DISTANCE if c == self.object_colour else MIN_CUBE_CUBE_DISTANCE)
@@ -103,12 +145,37 @@ class PickPlaceTask:
         ]
         target_xy = self._sample_xy(rng, avoid)
 
-        for colour in CUBE_COLOURS:
+        # Variation-specific changes, drawn after the shared layout.
+        if self.difficulty == "colours":
+            # Swap the chosen cube for an unseen colour, keeping its position and rotation.
+            new_colour = str(rng.choice(UNSEEN_COLOURS))
+            placed[new_colour] = placed.pop(self.object_colour)
+            self.object_colour = new_colour
+        distractors: dict[str, tuple[np.ndarray, float]] = {}
+        if self.difficulty == "distractors":
+            taken = [(xy, MIN_CUBE_CUBE_DISTANCE) for xy, _ in placed.values()]
+            taken.append((target_xy, MIN_CUBE_CUBE_DISTANCE))
+            for name in DISTRACTORS:
+                xy = self._sample_xy(rng, taken)
+                taken.append((xy, MIN_CUBE_CUBE_DISTANCE))
+                distractors[name] = (xy, 0.0)
+            self.model.geom_rgba[self._decoy_geom] = CUBE_RGBA[self.object_colour]
+        self._set_lighting(rng if self.difficulty == "lighting" else None)
+
+        for colour in ALL_CUBE_COLOURS:
+            name = f"{colour}_cube"
             if colour in placed:
                 xy, yaw = placed[colour]
-                self._set_cube(colour, np.array([xy[0], xy[1], cube_z]), yaw)
+                self._set_body(name, np.array([xy[0], xy[1], cube_z]), yaw)
             else:
-                self._set_cube(colour, self._parked[colour], 0.0)
+                self._set_body(name, self._parked[name], 0.0)
+        for name in DISTRACTORS:
+            if name in distractors:
+                xy, yaw = distractors[name]
+                z = TABLE_TOP_Z + DISTRACTOR_HALF_HEIGHT[name]
+                self._set_body(name, np.array([xy[0], xy[1], z]), yaw)
+            else:
+                self._set_body(name, self._parked[name], 0.0)
         self.model.site_pos[self._target_id][:2] = target_xy
         mujoco.mj_forward(self.model, self.data)
 
