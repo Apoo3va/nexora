@@ -84,9 +84,16 @@ class SmolVLAController:
             action = self.policy.select_action(batch)
         return self.postprocess(action).squeeze(0).cpu().numpy()
 
-    def run_episode(self, instruction: str, max_seconds: float = 20.0, on_step=None) -> int:
-        """Run the policy at 10 Hz for up to max_seconds. Returns the number of actions taken."""
+    def run_episode(
+        self, instruction: str, max_seconds: float = 20.0, on_step=None, seed: int | None = None
+    ) -> int:
+        """Run the policy at 10 Hz for up to max_seconds. Returns the number of actions taken.
+
+        SmolVLA starts each prediction from random noise, so pass `seed` for repeatable runs.
+        """
         self.reset()
+        if seed is not None:
+            self._torch.manual_seed(seed)
         n = int(max_seconds / ACTION_PERIOD_S)
         for _ in range(n):
             execute_action(self.model, self.data, self.act(instruction), on_step)

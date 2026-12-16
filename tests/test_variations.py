@@ -81,3 +81,14 @@ def test_scripted_baseline_handles_unseen_colour(scene):
     ctrl = PandaController(model, data)
     assert scripted_pick_place(ctrl, task.cube_position(), task.target_position(), task.cube_yaw())
     assert task.is_success()
+
+
+def test_cube_positions_lists_only_cubes_on_table(scene):
+    model, data = scene
+    easy = PickPlaceTask(model, data, "easy")
+    easy.reset(0)
+    assert set(easy.cube_positions()) == {"red"}
+    task = PickPlaceTask(model, data, "colours")
+    setup = task.reset(0)
+    assert setup.object_colour in task.cube_positions()
+    assert len(task.cube_positions()) == 3

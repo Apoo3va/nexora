@@ -25,6 +25,7 @@ from nexora.sim.scenes import load_panda_table
 from nexora.tasks.pick_place import CUBE_HALF_SIZE, DIFFICULTIES, TABLE_TOP_Z, PickPlaceTask
 
 TARGET_QUERY = "a green square"
+MOVED_THRESHOLD_M = 0.02  # a cube counts as moved if it ends up more than 2 cm from its start
 
 
 def main() -> None:
@@ -74,12 +75,13 @@ def main() -> None:
             "cube_yaw_deg": round(float(np.degrees(setup.cube_yaw)), 1),
             "target_xy": setup.target_xy,
         }
+        cubes_at_start = task.cube_positions()
 
         if args.policy == "scripted":
             yaw = task.cube_yaw() if use_rotation else 0.0
             executed = scripted_pick_place(ctrl, task.cube_position(), task.target_position(), yaw)
         elif args.policy == "smolvla":
-            vla.run_episode(setup.instruction, max_seconds=args.max_seconds)
+            vla.run_episode(setup.instruction, max_seconds=args.max_seconds, seed=seed)
             executed = True
         else:
             true_cube, true_target = task.cube_position(), task.target_position()
@@ -106,6 +108,12 @@ def main() -> None:
 
         record["success"] = bool(executed and task.is_success())
         record["placement_error_m"] = round(task.placement_error(), 4)
+        moved = [
+            colour
+            for colour, start_pos in cubes_at_start.items()
+            if np.linalg.norm(data.body(f"{colour}_cube").xpos - start_pos) > MOVED_THRESHOLD_M
+        ]
+        record["cubes_moved"] = moved
         episodes.append(record)
         print(
             f"episode {i + 1:3d}/{args.episodes}  seed={seed:4d}  success={record['success']}"
@@ -135,6 +143,10 @@ def main() -> None:
         "mean_placement_error_m": round(
             float(np.mean([e["placement_error_m"] for e in episodes])), 4
         ),
+        "episodes_no_cube_moved": sum(not e["cubes_moved"] for e in episodes),
+        "episodes_wrong_cube_moved": sum(
+            any(c not in e["instruction"].split() for c in e["cubes_moved"]) for e in episodes
+        ),
         "wall_time_s": round(time.time() - start, 1),
         "results": episodes,
     }
@@ -145,6 +157,10 @@ def main() -> None:
     print(f"\nPolicy: {args.policy}, difficulty: {args.difficulty}, rotation: {use_rotation}")
     print(f"Success rate: {n_success}/{n} = {rate:.0%}  (95% CI {lo:.0%}-{hi:.0%})")
     print(f"Mean placement error: {report['mean_placement_error_m'] * 1000:.1f} mm")
+    print(
+        f"No cube moved: {report['episodes_no_cube_moved']}/{n}, "
+        f"wrong cube moved: {report['episodes_wrong_cube_moved']}/{n}"
+    )
     print(f"Report saved to {out}")
 
 

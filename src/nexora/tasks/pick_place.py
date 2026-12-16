@@ -202,6 +202,14 @@ class PickPlaceTask:
         yaw = np.arctan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
         return float((yaw + np.pi / 4) % (np.pi / 2) - np.pi / 4)
 
+    def cube_positions(self) -> dict[str, np.ndarray]:
+        """Positions of all cubes currently on the table (parked ones are left out), by colour."""
+        return {
+            c: self.data.body(f"{c}_cube").xpos.copy()
+            for c in ALL_CUBE_COLOURS
+            if self.data.body(f"{c}_cube").xpos[2] > TABLE_TOP_Z / 2
+        }
+
     def target_position(self) -> np.ndarray:
         return self.data.site_xpos[self._target_id].copy()
 
