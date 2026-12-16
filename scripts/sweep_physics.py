@@ -14,24 +14,17 @@ Usage:
 
 import argparse
 import json
-import math
 import time
 from pathlib import Path
 
 from nexora.control.panda import PandaController
+from nexora.core.stats import wilson_interval
 from nexora.policies.scripted import scripted_pick_place
 from nexora.sim.scenes import load_panda_table
 from nexora.tasks.pick_place import DEFAULT_CUBE_FRICTION, DEFAULT_CUBE_MASS, PickPlaceTask
 
 MASSES_KG = (0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0)
 FRICTIONS = (1.0, 0.8, 0.6, 0.5, 0.4, 0.3, 0.2)
-
-
-def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float, float]:
-    p = successes / n
-    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
-    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
-    return round(max(0.0, centre - half), 3), round(min(1.0, centre + half), 3)
 
 
 def success_rate(model, data, episodes: int, mass: float, friction: float) -> dict:

@@ -6,11 +6,12 @@ Usage:
     python scripts/evaluate.py --policy vision --difficulty hard --no-rotation
     python scripts/evaluate.py --policy smolvla --checkpoint PATH --difficulty hard  (needs LeRobot)
 
-Writes a JSON report to runs/<policy>_<difficulty>[_norot]_seed<seed>.json
+Writes a JSON report (schema: nexora.core.schemas.EvaluationReport) to
+runs/<policy>_<difficulty>[_norot]_seed<seed>.json
 """
 
 import argparse
-import json
+import logging
 import platform
 import time
 from pathlib import Path
@@ -20,12 +21,16 @@ import numpy as np
 
 from nexora import __version__
 from nexora.control.panda import PandaController
+from nexora.core.log import setup_logging
+from nexora.core.schemas import SCHEMA_VERSION, EpisodeResult, EvaluationConfig, EvaluationReport
+from nexora.core.stats import wilson_interval
 from nexora.policies.scripted import scripted_pick_place
 from nexora.sim.scenes import load_panda_table
 from nexora.tasks.pick_place import CUBE_HALF_SIZE, DIFFICULTIES, TABLE_TOP_Z, PickPlaceTask
 
 TARGET_QUERY = "a green square"
 MOVED_THRESHOLD_M = 0.02  # a cube counts as moved if it ends up more than 2 cm from its start
+log = logging.getLogger("evaluate")
 
 
 def main() -> None:
@@ -40,7 +45,18 @@ def main() -> None:
         "--no-rotation", action="store_true", help="ablation: never turn the gripper"
     )
     args = parser.parse_args()
-    use_rotation = not args.no_rotation
+    setup_logging()
+    config = EvaluationConfig(
+        policy=args.policy,
+        difficulty=args.difficulty,
+        episodes=args.episodes,
+        seed=args.seed,
+        use_rotation=not args.no_rotation,
+        checkpoint=args.checkpoint,
+        max_seconds=args.max_seconds if args.policy == "smolvla" else None,
+    )
+    use_rotation = config.use_rotation
+    log.info("Starting %s: %s", config.experiment, config)
 
     model, data = load_panda_table()
     task = PickPlaceTask(model, data, difficulty=args.difficulty)
@@ -52,14 +68,14 @@ def main() -> None:
 
         camera = Camera(model, "front")
         detector = OpenVocabDetector()
-        print(f"Detector {detector.model_id} on {detector.device}")
+        log.info("Detector %s on %s", detector.model_id, detector.device)
     elif args.policy == "smolvla":
         from nexora.policies.smolvla import SmolVLAController
 
         if not args.checkpoint:
             parser.error("--policy smolvla needs --checkpoint")
         vla = SmolVLAController(args.checkpoint, model, data)
-        print(f"SmolVLA from {args.checkpoint} on {vla.device}")
+        log.info("SmolVLA from %s on %s", args.checkpoint, vla.device)
 
     episodes = []
     start = time.time()
@@ -114,52 +130,52 @@ def main() -> None:
             if np.linalg.norm(data.body(f"{colour}_cube").xpos - start_pos) > MOVED_THRESHOLD_M
         ]
         record["cubes_moved"] = moved
-        episodes.append(record)
-        print(
-            f"episode {i + 1:3d}/{args.episodes}  seed={seed:4d}  success={record['success']}"
-            f"  placement error {record['placement_error_m'] * 1000:.1f} mm"
+        episode = EpisodeResult.from_dict(record)
+        episodes.append(episode)
+        log.info(
+            "episode %3d/%d  seed=%4d  success=%s  placement error %.1f mm  moved %s",
+            i + 1,
+            args.episodes,
+            seed,
+            episode.success,
+            episode.placement_error_m * 1000,
+            moved or "nothing",
         )
 
-    n_success = sum(e["success"] for e in episodes)
-    rate = n_success / args.episodes
-    # 95% confidence interval for the success rate (Wilson score interval).
-    z, n = 1.96, args.episodes
-    centre = (rate + z**2 / (2 * n)) / (1 + z**2 / n)
-    half = z * np.sqrt(rate * (1 - rate) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
-    report = {
-        "experiment": f"{args.policy}_{args.difficulty}{'' if use_rotation else '_norot'}"
-        f"_seed{args.seed}",
-        "policy": args.policy,
-        "checkpoint": args.checkpoint,
-        "difficulty": args.difficulty,
-        "use_rotation": use_rotation,
-        "nexora_version": __version__,
-        "mujoco_version": mujoco.__version__,
-        "python": platform.python_version(),
-        "episodes": n,
-        "successes": n_success,
-        "success_rate": round(rate, 3),
-        "success_rate_95ci": [round(centre - half, 3), round(centre + half, 3)],
-        "mean_placement_error_m": round(
-            float(np.mean([e["placement_error_m"] for e in episodes])), 4
+    n = args.episodes
+    n_success = sum(e.success for e in episodes)
+    report = EvaluationReport(
+        experiment=config.experiment,
+        policy=args.policy,
+        checkpoint=args.checkpoint,
+        difficulty=args.difficulty,
+        use_rotation=use_rotation,
+        nexora_version=__version__,
+        mujoco_version=mujoco.__version__,
+        python=platform.python_version(),
+        episodes=n,
+        successes=n_success,
+        success_rate=round(n_success / n, 3),
+        success_rate_95ci=list(wilson_interval(n_success, n)),
+        mean_placement_error_m=round(float(np.mean([e.placement_error_m for e in episodes])), 4),
+        episodes_no_cube_moved=sum(not e.cubes_moved for e in episodes),
+        episodes_wrong_cube_moved=sum(
+            any(c not in e.instruction.split() for c in e.cubes_moved) for e in episodes
         ),
-        "episodes_no_cube_moved": sum(not e["cubes_moved"] for e in episodes),
-        "episodes_wrong_cube_moved": sum(
-            any(c not in e["instruction"].split() for c in e["cubes_moved"]) for e in episodes
-        ),
-        "wall_time_s": round(time.time() - start, 1),
-        "results": episodes,
-    }
-    out = Path("runs") / f"{report['experiment']}.json"
+        wall_time_s=round(time.time() - start, 1),
+        results=episodes,
+        schema_version=SCHEMA_VERSION,
+    )
+    out = Path("runs") / f"{report.experiment}.json"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps(report, indent=2))
-    lo, hi = report["success_rate_95ci"]
+    report.save(out)  # validates the report before writing it
+    lo, hi = report.success_rate_95ci
     print(f"\nPolicy: {args.policy}, difficulty: {args.difficulty}, rotation: {use_rotation}")
-    print(f"Success rate: {n_success}/{n} = {rate:.0%}  (95% CI {lo:.0%}-{hi:.0%})")
-    print(f"Mean placement error: {report['mean_placement_error_m'] * 1000:.1f} mm")
+    print(f"Success rate: {n_success}/{n} = {report.success_rate:.0%}  (95% CI {lo:.0%}-{hi:.0%})")
+    print(f"Mean placement error: {report.mean_placement_error_m * 1000:.1f} mm")
     print(
-        f"No cube moved: {report['episodes_no_cube_moved']}/{n}, "
-        f"wrong cube moved: {report['episodes_wrong_cube_moved']}/{n}"
+        f"No cube moved: {report.episodes_no_cube_moved}/{n}, "
+        f"wrong cube moved: {report.episodes_wrong_cube_moved}/{n}"
     )
     print(f"Report saved to {out}")
 
