@@ -1,0 +1,162 @@
+{
+  "episodes_per_value": 20,
+  "mass_sweep": [
+    {
+      "cube_mass_kg": 0.05,
+      "cube_friction": 1.0,
+      "episodes": 20,
+      "successes": 20,
+      "success_rate": 1.0,
+      "success_rate_95ci": [
+        0.839,
+        1.0
+      ]
+    },
+    {
+      "cube_mass_kg": 0.1,
+      "cube_friction": 1.0,
+      "episodes": 20,
+      "successes": 20,
+      "success_rate": 1.0,
+      "success_rate_95ci": [
+        0.839,
+        1.0
+      ]
+    },
+    {
+      "cube_mass_kg": 0.2,
+      "cube_friction": 1.0,
+      "episodes": 20,
+      "successes": 16,
+      "success_rate": 0.8,
+      "success_rate_95ci": [
+        0.584,
+        0.919
+      ]
+    },
+    {
+      "cube_mass_kg": 0.3,
+      "cube_friction": 1.0,
+      "episodes": 20,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_rate_95ci": [
+        0.0,
+        0.161
+      ]
+    },
+    {
+      "cube_mass_kg": 0.5,
+      "cube_friction": 1.0,
+      "episodes": 20,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_rate_95ci": [
+        0.0,
+        0.161
+      ]
+    },
+    {
+      "cube_mass_kg": 0.75,
+      "cube_friction": 1.0,
+      "episodes": 20,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_rate_95ci": [
+        0.0,
+        0.161
+      ]
+    },
+    {
+      "cube_mass_kg": 1.0,
+      "cube_friction": 1.0,
+      "episodes": 20,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_rate_95ci": [
+        0.0,
+        0.161
+      ]
+    }
+  ],
+  "friction_sweep": [
+    {
+      "cube_mass_kg": 0.1,
+      "cube_friction": 1.0,
+      "episodes": 20,
+      "successes": 20,
+      "success_rate": 1.0,
+      "success_rate_95ci": [
+        0.839,
+        1.0
+      ]
+    },
+    {
+      "cube_mass_kg": 0.1,
+      "cube_friction": 0.8,
+      "episodes": 20,
+      "successes": 20,
+      "success_rate": 1.0,
+      "success_rate_95ci": [
+        0.839,
+        1.0
+      ]
+    },
+    {
+      "cube_mass_kg": 0.1,
+      "cube_friction": 0.6,
+      "episodes": 20,
+      "successes": 20,
+      "success_rate": 1.0,
+      "success_rate_95ci": [
+        0.839,
+        1.0
+      ]
+    },
+    {
+      "cube_mass_kg": 0.1,
+      "cube_friction": 0.5,
+      "episodes": 20,
+      "successes": 20,
+      "success_rate": 1.0,
+      "success_rate_95ci": [
+        0.839,
+        1.0
+      ]
+    },
+    {
+      "cube_mass_kg": 0.1,
+      "cube_friction": 0.4,
+      "episodes": 20,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_rate_95ci": [
+        0.0,
+        0.161
+      ]
+    },
+    {
+      "cube_mass_kg": 0.1,
+      "cube_friction": 0.3,
+      "episodes": 20,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_rate_95ci": [
+        0.0,
+        0.161
+      ]
+    },
+    {
+      "cube_mass_kg": 0.1,
+      "cube_friction": 0.2,
+      "episodes": 20,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_rate_95ci": [
+        0.0,
+        0.161
+      ]
+    }
+  ],
+  "wall_time_s": 85.7
+}

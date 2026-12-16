@@ -31,30 +31,31 @@
     <!-- Green target square on the table (visual only, no collision). Moved by the task. -->
     <site name="target" type="box" pos="0.15 0.2 0.7505" size="0.04 0.04 0.0005" rgba="0.1 0.8 0.2 0.6"/>
 
-    <!-- 5 cm red cube, dropped from 0.2 m above the table -->
+    <!-- 5 cm red cube, dropped from 0.2 m above the table. priority="1" (on every cube) makes the
+         cube's own friction decide its contacts, so changing a cube's friction changes its grip. -->
     <body name="red_cube" pos="0 0 0.95">
       <freejoint name="red_cube_joint"/>
-      <geom name="red_cube" type="box" size="0.025 0.025 0.025" mass="0.1" rgba="0.9 0.1 0.1 1"/>
+      <geom name="red_cube" type="box" size="0.025 0.025 0.025" mass="0.1" priority="1" rgba="0.9 0.1 0.1 1"/>
     </body>
 
     <!-- Distractor cubes. Parked on the floor behind the camera unless a task places them. -->
     <body name="blue_cube" pos="2.5 0.5 0.025">
       <freejoint name="blue_cube_joint"/>
-      <geom name="blue_cube" type="box" size="0.025 0.025 0.025" mass="0.1" rgba="0.1 0.25 0.9 1"/>
+      <geom name="blue_cube" type="box" size="0.025 0.025 0.025" mass="0.1" priority="1" rgba="0.1 0.25 0.9 1"/>
     </body>
     <body name="yellow_cube" pos="2.5 -0.5 0.025">
       <freejoint name="yellow_cube_joint"/>
-      <geom name="yellow_cube" type="box" size="0.025 0.025 0.025" mass="0.1" rgba="0.95 0.85 0.1 1"/>
+      <geom name="yellow_cube" type="box" size="0.025 0.025 0.025" mass="0.1" priority="1" rgba="0.95 0.85 0.1 1"/>
     </body>
 
     <!-- Colours never used in training demos ("colours" variation). Parked unless placed. -->
     <body name="purple_cube" pos="2.5 0.2 0.025">
       <freejoint name="purple_cube_joint"/>
-      <geom name="purple_cube" type="box" size="0.025 0.025 0.025" mass="0.1" rgba="0.55 0.15 0.75 1"/>
+      <geom name="purple_cube" type="box" size="0.025 0.025 0.025" mass="0.1" priority="1" rgba="0.55 0.15 0.75 1"/>
     </body>
     <body name="orange_cube" pos="2.5 -0.2 0.025">
       <freejoint name="orange_cube_joint"/>
-      <geom name="orange_cube" type="box" size="0.025 0.025 0.025" mass="0.1" rgba="1.0 0.5 0.05 1"/>
+      <geom name="orange_cube" type="box" size="0.025 0.025 0.025" mass="0.1" priority="1" rgba="1.0 0.5 0.05 1"/>
     </body>
 
     <!-- Look-alike distractors ("distractors" variation): a green ball that resembles the

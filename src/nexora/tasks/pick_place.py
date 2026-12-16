@@ -12,6 +12,9 @@ same seed, then changes one thing, so results can be compared scene by scene:
 - lighting: random light brightness, direction and colour tint.
 - colours: the cube to move is purple or orange, colours never used in the training demos.
 
+Cube mass and friction can also be changed (`cube_mass`, `cube_friction`) to measure how much
+the grasp tolerates; see scripts/sweep_physics.py.
+
 All positions are in metres, world frame (+Z up). The table top is at z = 0.75 m.
 """
 
@@ -40,6 +43,11 @@ CUBE_RGBA = {
 # Lighting from table_cube.xml (top light diffuse and direction, headlight ambient and diffuse).
 # Kept here because the lighting variation changes the model in place.
 DEFAULT_LIGHTING = ((0.7, 0.7, 0.7), (0.0, 0.0, -1.0), (0.4, 0.4, 0.4), (0.6, 0.6, 0.6))
+
+# Cube physics. The cubes have contact priority (see table_cube.xml), so their own friction is
+# used in every contact, including with the gripper fingers.
+DEFAULT_CUBE_MASS = 0.1  # kg
+DEFAULT_CUBE_FRICTION = (1.0, 0.005, 0.0001)  # sliding, torsional, rolling
 
 # Region of the table where cubes and target are placed (reachable by the Panda).
 SPAWN_X = (0.0, 0.25)
@@ -72,12 +80,24 @@ def _round_xy(xy: np.ndarray) -> tuple[float, float]:
 
 
 class PickPlaceTask:
-    def __init__(self, model: mujoco.MjModel, data: mujoco.MjData, difficulty: str = "easy"):
+    def __init__(
+        self,
+        model: mujoco.MjModel,
+        data: mujoco.MjData,
+        difficulty: str = "easy",
+        cube_mass: float = DEFAULT_CUBE_MASS,
+        cube_friction: float = DEFAULT_CUBE_FRICTION[0],
+    ):
+        """cube_mass (kg) and cube_friction (sliding coefficient) apply to every cube."""
         if difficulty not in DIFFICULTIES:
             raise ValueError(f"difficulty must be one of {DIFFICULTIES}, got {difficulty!r}")
+        if cube_mass <= 0 or cube_friction <= 0:
+            raise ValueError("cube_mass and cube_friction must be positive")
         self.model = model
         self.data = data
         self.difficulty = difficulty
+        self.cube_mass = cube_mass
+        self.cube_friction = cube_friction
         self.object_colour = "red"
         names = [f"{c}_cube" for c in ALL_CUBE_COLOURS] + list(DISTRACTORS)
         self._joints = {n: model.joint(f"{n}_joint") for n in names}
@@ -86,6 +106,8 @@ class PickPlaceTask:
         self._home_key = model.key("panda/home").id
         self._decoy_geom = model.geom("decoy_cylinder").id
         self._light = model.light("top_light").id
+        self._cube_bodies = [model.body(f"{c}_cube").id for c in ALL_CUBE_COLOURS]
+        self._cube_geoms = [model.geom(f"{c}_cube").id for c in ALL_CUBE_COLOURS]
 
     @property
     def object_body(self) -> str:
@@ -120,9 +142,27 @@ class PickPlaceTask:
         self.model.vis.headlight.ambient[:] = ambient
         self.model.vis.headlight.diffuse[:] = head_diffuse
 
+    def _set_cube_physics(self) -> None:
+        """Apply this task's cube mass and friction (the model is shared, so always set both)."""
+        mass = self.cube_mass
+        friction = np.array(DEFAULT_CUBE_FRICTION)
+        friction[0] = self.cube_friction
+        side = 2 * CUBE_HALF_SIZE
+        inertia = mass * side**2 / 6  # solid cube, same about every axis
+        for body, geom in zip(self._cube_bodies, self._cube_geoms, strict=True):
+            self.model.body_mass[body] = mass
+            self.model.body_inertia[body] = inertia
+            self.model.geom_friction[geom] = friction
+        # Recompute quantities MuJoCo derives from masses (e.g. constraint scaling); without this
+        # a changed mass makes the contact solver unstable.
+        mujoco.mj_setConst(self.model, self.data)
+
     def reset(self, seed: int) -> EpisodeSetup:
         """Reset the robot to home and lay out cubes and target from a seeded random draw."""
         rng = np.random.default_rng(seed)
+        # Physics first: mj_setConst (inside) overwrites the simulation state, so the robot is
+        # put in its home pose only afterwards.
+        self._set_cube_physics()
         mujoco.mj_resetDataKeyframe(self.model, self.data, self._home_key)
         cube_z = TABLE_TOP_Z + CUBE_HALF_SIZE
 

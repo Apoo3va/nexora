@@ -8,6 +8,8 @@ from nexora.policies.scripted import scripted_pick_place
 from nexora.sim.scenes import PANDA_XML, load_panda_table
 from nexora.tasks.pick_place import (
     CUBE_RGBA,
+    DEFAULT_CUBE_FRICTION,
+    DEFAULT_CUBE_MASS,
     DEFAULT_LIGHTING,
     DISTRACTORS,
     MIN_CUBE_CUBE_DISTANCE,
@@ -92,3 +94,33 @@ def test_cube_positions_lists_only_cubes_on_table(scene):
     setup = task.reset(0)
     assert setup.object_colour in task.cube_positions()
     assert len(task.cube_positions()) == 3
+
+
+def test_cube_mass_and_friction_are_applied_and_restored(scene):
+    model, data = scene
+    red = model.body("red_cube").id
+    red_geom = model.geom("red_cube").id
+    hard = PickPlaceTask(model, data, "hard").reset(3)
+    changed = PickPlaceTask(model, data, "hard", cube_mass=0.5, cube_friction=0.3).reset(3)
+    assert (changed.cube_xy, changed.target_xy) == (hard.cube_xy, hard.target_xy)
+    assert model.body_mass[red] == pytest.approx(0.5)
+    assert np.allclose(model.body_inertia[red], 0.5 * 0.05**2 / 6)
+    assert model.geom_friction[red_geom][0] == pytest.approx(0.3)
+    PickPlaceTask(model, data, "hard").reset(3)
+    assert model.body_mass[red] == pytest.approx(DEFAULT_CUBE_MASS)
+    assert np.allclose(model.geom_friction[red_geom], DEFAULT_CUBE_FRICTION)
+    assert np.allclose(model.body_inertia[red], DEFAULT_CUBE_MASS * 0.05**2 / 6)
+
+
+def test_changing_physics_keeps_robot_at_home(scene):
+    model, data = scene
+    PickPlaceTask(model, data, "hard").reset(0)
+    expected = data.qpos.copy()  # robot at home, cubes laid out for seed 0
+    PickPlaceTask(model, data, "hard", cube_mass=1.0).reset(0)
+    assert np.allclose(data.qpos, expected)
+
+
+def test_invalid_physics_rejected(scene):
+    model, data = scene
+    with pytest.raises(ValueError):
+        PickPlaceTask(model, data, "hard", cube_mass=0)
