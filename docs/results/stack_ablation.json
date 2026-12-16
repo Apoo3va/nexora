@@ -1,0 +1,257 @@
+{
+  "nexora_version": "0.1.0",
+  "episodes_per_setting": 50,
+  "noise_cm": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "results": [
+    {
+      "strategy": "checked_retry",
+      "noise_cm": 0.0,
+      "episodes": 50,
+      "successes": 50,
+      "success_rate": 1.0,
+      "success_rate_95ci": [
+        0.929,
+        1.0
+      ],
+      "reported_success_but_failed": 0,
+      "failures": {}
+    },
+    {
+      "strategy": "checked_retry",
+      "noise_cm": 0.5,
+      "episodes": 50,
+      "successes": 47,
+      "success_rate": 0.94,
+      "success_rate_95ci": [
+        0.838,
+        0.979
+      ],
+      "reported_success_but_failed": 3,
+      "failures": {
+        "unnoticed": 3
+      }
+    },
+    {
+      "strategy": "checked_retry",
+      "noise_cm": 1.0,
+      "episodes": 50,
+      "successes": 35,
+      "success_rate": 0.7,
+      "success_rate_95ci": [
+        0.562,
+        0.809
+      ],
+      "reported_success_but_failed": 13,
+      "failures": {
+        "top: cube not where it was put": 1,
+        "top: missed the cube": 1,
+        "unnoticed": 13
+      }
+    },
+    {
+      "strategy": "checked_retry",
+      "noise_cm": 1.5,
+      "episodes": 50,
+      "successes": 17,
+      "success_rate": 0.34,
+      "success_rate_95ci": [
+        0.224,
+        0.478
+      ],
+      "reported_success_but_failed": 8,
+      "failures": {
+        "base: cube not where it was put": 5,
+        "base: missed the cube": 5,
+        "top: cube not resting on the surface": 1,
+        "top: cube not where it was put": 4,
+        "top: missed the cube": 10,
+        "unnoticed": 8
+      }
+    },
+    {
+      "strategy": "checked_retry",
+      "noise_cm": 2.0,
+      "episodes": 50,
+      "successes": 4,
+      "success_rate": 0.08,
+      "success_rate_95ci": [
+        0.032,
+        0.188
+      ],
+      "reported_success_but_failed": 0,
+      "failures": {
+        "base: cube not where it was put": 9,
+        "base: missed the cube": 14,
+        "top: cube not resting on the surface": 3,
+        "top: cube not where it was put": 6,
+        "top: missed the cube": 14
+      }
+    },
+    {
+      "strategy": "checked",
+      "noise_cm": 0.0,
+      "episodes": 50,
+      "successes": 50,
+      "success_rate": 1.0,
+      "success_rate_95ci": [
+        0.929,
+        1.0
+      ],
+      "reported_success_but_failed": 0,
+      "failures": {}
+    },
+    {
+      "strategy": "checked",
+      "noise_cm": 0.5,
+      "episodes": 50,
+      "successes": 40,
+      "success_rate": 0.8,
+      "success_rate_95ci": [
+        0.67,
+        0.888
+      ],
+      "reported_success_but_failed": 3,
+      "failures": {
+        "base: cube not where it was put": 4,
+        "top: cube not where it was put": 3,
+        "unnoticed": 3
+      }
+    },
+    {
+      "strategy": "checked",
+      "noise_cm": 1.0,
+      "episodes": 50,
+      "successes": 21,
+      "success_rate": 0.42,
+      "success_rate_95ci": [
+        0.294,
+        0.558
+      ],
+      "reported_success_but_failed": 7,
+      "failures": {
+        "base: cube not where it was put": 6,
+        "base: missed the cube": 8,
+        "top: cube not resting on the surface": 1,
+        "top: cube not where it was put": 7,
+        "unnoticed": 7
+      }
+    },
+    {
+      "strategy": "checked",
+      "noise_cm": 1.5,
+      "episodes": 50,
+      "successes": 5,
+      "success_rate": 0.1,
+      "success_rate_95ci": [
+        0.043,
+        0.214
+      ],
+      "reported_success_but_failed": 0,
+      "failures": {
+        "base: cube not where it was put": 14,
+        "base: missed the cube": 20,
+        "top: cube not where it was put": 8,
+        "top: missed the cube": 3
+      }
+    },
+    {
+      "strategy": "checked",
+      "noise_cm": 2.0,
+      "episodes": 50,
+      "successes": 1,
+      "success_rate": 0.02,
+      "success_rate_95ci": [
+        0.004,
+        0.105
+      ],
+      "reported_success_but_failed": 0,
+      "failures": {
+        "base: cube not where it was put": 8,
+        "base: missed the cube": 29,
+        "top: cube not resting on the surface": 1,
+        "top: cube not where it was put": 7,
+        "top: missed the cube": 4
+      }
+    },
+    {
+      "strategy": "plan_once",
+      "noise_cm": 0.0,
+      "episodes": 50,
+      "successes": 50,
+      "success_rate": 1.0,
+      "success_rate_95ci": [
+        0.929,
+        1.0
+      ],
+      "reported_success_but_failed": 0,
+      "failures": {}
+    },
+    {
+      "strategy": "plan_once",
+      "noise_cm": 0.5,
+      "episodes": 50,
+      "successes": 43,
+      "success_rate": 0.86,
+      "success_rate_95ci": [
+        0.738,
+        0.93
+      ],
+      "reported_success_but_failed": 0,
+      "failures": {
+        "not checked": 7
+      }
+    },
+    {
+      "strategy": "plan_once",
+      "noise_cm": 1.0,
+      "episodes": 50,
+      "successes": 24,
+      "success_rate": 0.48,
+      "success_rate_95ci": [
+        0.348,
+        0.615
+      ],
+      "reported_success_but_failed": 0,
+      "failures": {
+        "not checked": 26
+      }
+    },
+    {
+      "strategy": "plan_once",
+      "noise_cm": 1.5,
+      "episodes": 50,
+      "successes": 12,
+      "success_rate": 0.24,
+      "success_rate_95ci": [
+        0.143,
+        0.374
+      ],
+      "reported_success_but_failed": 0,
+      "failures": {
+        "not checked": 38
+      }
+    },
+    {
+      "strategy": "plan_once",
+      "noise_cm": 2.0,
+      "episodes": 50,
+      "successes": 4,
+      "success_rate": 0.08,
+      "success_rate_95ci": [
+        0.032,
+        0.188
+      ],
+      "reported_success_but_failed": 0,
+      "failures": {
+        "not checked": 46
+      }
+    }
+  ],
+  "wall_time_s": 424.2
+}
