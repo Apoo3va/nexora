@@ -21,11 +21,16 @@ dev = [
     "pytest>=8.0",
     "ruff>=0.5",
     "matplotlib>=3.8",
+    "gymnasium>=1.0",
 ]
 vision = [
     "torch>=2.4",
     "transformers>=4.50",
     "scipy>=1.11",
+]
+rl = [
+    "gymnasium>=1.0",
+    "stable-baselines3>=2.3",
 ]
 
 [tool.setuptools.packages.find]
