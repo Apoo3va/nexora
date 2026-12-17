@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Demo video (`docs/videos/nexora_demo.mp4`, `scripts/record_video.py`): the vision pipeline
+  solving a hard scene, with the detector's boxes, then the fine-tuned SmolVLA moving the wrong cube.
+- SmolVLA probe (`scripts/probe_smolvla.py`, `notebooks/06_probe_smolvla.ipynb`): the colour word
+  shifts the predicted reach by a fixed amount instead of picking out the named cube.
+
 ## 0.2.0 - 2026-12-17
 
 ### Added

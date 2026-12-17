@@ -23,6 +23,7 @@ models/
 *.ckpt
 *.safetensors
 *.mp4
+!docs/videos/*.mp4
 
 # OS / editor
 .DS_Store

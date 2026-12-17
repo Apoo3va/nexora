@@ -25,6 +25,13 @@ builds and compares the main approaches to robot learning on that task:
 Every result comes from seeded scenes, with a 95% confidence interval and a JSON report in
 [`docs/results/`](docs/results/), so it can be checked and reproduced.
 
+<p align="center">
+  <a href="docs/videos/nexora_demo.mp4"><img src="docs/images/demo_poster.jpg" alt="Demo video: the robot's camera view with the detector's boxes on the blue cube and the green square" width="560"></a>
+  <br>
+  <a href="docs/videos/nexora_demo.mp4"><b>Watch the 34-second demo</b></a>: the vision pipeline finds and
+  places the named cube, then SmolVLA, trained end-to-end, moves the wrong one.
+</p>
+
 > **Status (v0.2.0):** simulation only (MuJoCo). All phases of the [project plan](#roadmap) are done
 > except the real robot, which is out of scope.
 
@@ -263,6 +270,7 @@ python scripts/demo_pick.py --seed 1 --difficulty hard          # watch a pick-a
 python scripts/demo_pick.py --seed 0 --difficulty distractors   # with look-alike distractors
 python scripts/evaluate.py --policy vision --difficulty hard    # full 50-scene evaluation
 python scripts/evaluate_stack.py --episodes 5                   # skills and stacking ablation
+python scripts/record_video.py                                  # demo video (needs ffmpeg)
 python scripts/train_rl.py --method demo_sac --steps 20000      # demo-guided SAC (CPU)
 ```
 
