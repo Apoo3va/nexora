@@ -12,7 +12,7 @@ from nexora.core.stats import wilson_interval
 from nexora.sim.scenes import PANDA_XML
 
 ROOT = Path(__file__).resolve().parents[1]
-NOT_REPORTS = {"physics_sweep", "stack_ablation"}  # sweeps with their own format
+NOT_REPORTS = {"physics_sweep", "stack_ablation", "smolvla_probe"}  # their own formats
 REPORTS = sorted(p for p in (ROOT / "docs" / "results").glob("*.json") if p.stem not in NOT_REPORTS)
 
 
