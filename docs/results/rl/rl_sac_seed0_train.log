@@ -1,0 +1,20 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797496731.392200     174 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797496736.444613     174 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+08:40:33 INFO    train_rl: step 0: 0/20 success on validation scenes
+08:58:58 INFO    train_rl: step 20000: 0/20 success on validation scenes
+09:17:54 INFO    train_rl: step 40000: 0/20 success on validation scenes
+09:36:49 INFO    train_rl: step 60000: 0/20 success on validation scenes
+09:55:59 INFO    train_rl: step 80000: 0/20 success on validation scenes
+10:15:39 INFO    train_rl: step 100000: 0/20 success on validation scenes
+10:35:10 INFO    train_rl: step 120000: 0/20 success on validation scenes
+10:55:11 INFO    train_rl: step 140000: 0/20 success on validation scenes
+11:16:51 INFO    train_rl: step 160000: 2/20 success on validation scenes
+11:37:54 INFO    train_rl: step 180000: 0/20 success on validation scenes
+11:58:05 INFO    train_rl: step 200000: 0/20 success on validation scenes
+12:03:10 INFO    train_rl: Final: 1/50 success on test scenes with the best checkpoint (step 160000; last model 2/50) after 199 min

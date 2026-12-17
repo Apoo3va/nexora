@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "NEXORA: language-guided robot pick-and-place with pretrained AI models"
+title: "NEXORA: language-guided robot pick-and-place with pretrained models, imitation and reinforcement learning"
 type: software
 authors:
   - given-names: Apoorva
@@ -8,15 +8,17 @@ authors:
     email: apoorva.akb@gmail.com
 repository-code: "https://github.com/Apoo3va/nexora"
 license: Apache-2.0
-version: 0.1.0
-date-released: "2026-12-16"
+version: 0.2.0
+date-released: "2026-12-17"
 keywords:
   - robotics
   - imitation learning
+  - reinforcement learning
   - vision-language-action
   - open-vocabulary detection
   - MuJoCo
 abstract: >-
   NEXORA compares a modular pipeline (pretrained open-vocabulary detector, depth and inverse
-  kinematics) with a fine-tuned vision-language-action model (SmolVLA) on seeded, language-guided
-  pick-and-place tasks in MuJoCo simulation, including generalisation tests and failure analysis.
+  kinematics), a fine-tuned vision-language-action model (SmolVLA), reinforcement learning with and
+  without demonstrations, and reusable skills with checks on seeded, language-guided pick-and-place
+  tasks in MuJoCo simulation, including generalisation tests and failure analysis.

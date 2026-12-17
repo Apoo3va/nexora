@@ -67,6 +67,8 @@ def test_unknown_field_is_rejected():
 def test_schema_2_requires_cubes_moved():
     data = _report()
     data["schema_version"] = 2
+    for episode in data["results"]:
+        episode.pop("cubes_moved", None)
     with pytest.raises(SchemaError, match="cubes_moved"):
         EvaluationReport.from_dict(data)
 

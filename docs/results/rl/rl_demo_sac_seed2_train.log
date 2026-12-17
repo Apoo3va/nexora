@@ -1,0 +1,23 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797496731.399124     177 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797496736.496753     177 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+08:40:00 INFO    train_rl: Collected 50 demonstrations (4962 transitions)
+08:40:38 INFO    train_rl: Imitation warm start: loss 0.0106
+08:41:37 INFO    train_rl: step 0: 1/20 success on validation scenes
+08:44:00 INFO    train_rl: Imitation only: 11/50 success on test scenes
+09:16:11 INFO    train_rl: step 20000: 16/20 success on validation scenes
+09:53:10 INFO    train_rl: step 40000: 15/20 success on validation scenes
+10:30:34 INFO    train_rl: step 60000: 19/20 success on validation scenes
+11:09:26 INFO    train_rl: step 80000: 20/20 success on validation scenes
+11:49:42 INFO    train_rl: step 100000: 19/20 success on validation scenes
+12:25:35 INFO    train_rl: step 120000: 18/20 success on validation scenes
+12:58:56 INFO    train_rl: step 140000: 16/20 success on validation scenes
+13:28:34 INFO    train_rl: step 160000: 10/20 success on validation scenes
+13:57:34 INFO    train_rl: step 180000: 14/20 success on validation scenes
+14:26:32 INFO    train_rl: step 200000: 11/20 success on validation scenes
+14:27:53 INFO    train_rl: Final: 45/50 success on test scenes with the best checkpoint (step 80000; last model 30/50) after 348 min

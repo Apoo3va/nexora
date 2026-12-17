@@ -1,0 +1,93 @@
+{
+  "name": "sac_seed0",
+  "method": "sac",
+  "demos": 0,
+  "steps": 200000,
+  "difficulty": "easy",
+  "seed": 0,
+  "validation_seeds": [
+    500,
+    519
+  ],
+  "best_checkpoint_steps": 160000,
+  "last_model_test_successes": 2,
+  "curve": [
+    {
+      "steps": 0,
+      "successes": 0,
+      "episodes": 20,
+      "mean_placement_error_m": 0.2413,
+      "wall_time_s": 87.6
+    },
+    {
+      "steps": 20000,
+      "successes": 0,
+      "episodes": 20,
+      "mean_placement_error_m": 0.2413,
+      "wall_time_s": 1193.1
+    },
+    {
+      "steps": 40000,
+      "successes": 0,
+      "episodes": 20,
+      "mean_placement_error_m": 0.2542,
+      "wall_time_s": 2329.2
+    },
+    {
+      "steps": 60000,
+      "successes": 0,
+      "episodes": 20,
+      "mean_placement_error_m": 0.2624,
+      "wall_time_s": 3464.1
+    },
+    {
+      "steps": 80000,
+      "successes": 0,
+      "episodes": 20,
+      "mean_placement_error_m": 0.2415,
+      "wall_time_s": 4614.3
+    },
+    {
+      "steps": 100000,
+      "successes": 0,
+      "episodes": 20,
+      "mean_placement_error_m": 0.2532,
+      "wall_time_s": 5794.4
+    },
+    {
+      "steps": 120000,
+      "successes": 0,
+      "episodes": 20,
+      "mean_placement_error_m": 0.2494,
+      "wall_time_s": 6965.5
+    },
+    {
+      "steps": 140000,
+      "successes": 0,
+      "episodes": 20,
+      "mean_placement_error_m": 0.2244,
+      "wall_time_s": 8165.7
+    },
+    {
+      "steps": 160000,
+      "successes": 2,
+      "episodes": 20,
+      "mean_placement_error_m": 0.2249,
+      "wall_time_s": 9466.0
+    },
+    {
+      "steps": 180000,
+      "successes": 0,
+      "episodes": 20,
+      "mean_placement_error_m": 0.2405,
+      "wall_time_s": 10728.8
+    },
+    {
+      "steps": 200000,
+      "successes": 0,
+      "episodes": 20,
+      "mean_placement_error_m": 0.2229,
+      "wall_time_s": 11939.7
+    }
+  ]
+}
