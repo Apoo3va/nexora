@@ -253,7 +253,7 @@ python -m venv .venv
 .venv\Scripts\activate             # Windows (macOS/Linux: source .venv/bin/activate)
 python -m pip install -e ".[dev,vision,rl]"
 python scripts/download_assets.py  # Franka Panda model (~44 MB)
-pytest                             # 110 tests (2 slow model tests skipped by default)
+pytest                             # 113 tests (2 slow model tests skipped by default)
 ```
 
 Try it:
