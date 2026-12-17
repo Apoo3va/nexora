@@ -29,3 +29,6 @@ models/
 Thumbs.db
 .vscode/
 third_party/
+
+# Private planning notes (kept locally, not published)
+PROJECT_CONTEXT.md

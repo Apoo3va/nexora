@@ -107,6 +107,16 @@ place, not *which* cube the words refer to. The failure is in the model, not the
    the recorded ones (0.019 rad mean error), with camera names and normalization checked.
 3. **The pipeline can work.** Trained on a single demonstration until memorized, SmolVLA reproduces
    it closed-loop: it picks the right cube and puts it down next to the target.
+4. **The colour word acts as a fixed shift, not a pointer.** [`scripts/probe_smolvla.py`](scripts/probe_smolvla.py)
+   keeps the scene and the sampling noise fixed, changes only the colour word, and finds where the
+   predicted motion first reaches down (50 hard scenes × 3 noise draws × 3 words = 450 predictions).
+   The gripper comes down within 4 cm of the named cube in only 34 of 450, and next to no cube at all
+   in 360. Of the 90 reaches that do land on a cube, 34 land on the named one, about the one-in-three
+   rate of picking at random. Changing the word moves the reach point by nearly the same amount in
+   every scene: "yellow" lands 7.5 cm (±4 cm) to one side of "red", "blue" 3 cm to the other. The
+   model has tied each word to a direction on the table rather than to the cube of that colour in the
+   image. Run closed-loop on the same 50 scenes, it delivers the named cube 0 times and a different
+   cube 2 times. Report: [`docs/results/smolvla_probe.json`](docs/results/smolvla_probe.json).
 
 Grounding the instruction would likely take many more demonstrations per colour, more than a free
 GPU quota allows, so it is left as future work. The Kaggle notebooks are in [`notebooks/`](notebooks/).
@@ -216,8 +226,8 @@ Design decisions and the reasons for them are in [`docs/design.md`](docs/design.
 
 ## Roadmap
 
-Progress against the phases in [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md). The plan targets a
-humanoid eventually; a Franka Panda arm serves as the development platform.
+Progress against the phases of the original project plan. The plan targets a humanoid eventually;
+a Franka Panda arm serves as the development platform.
 
 | Phase | Plan | Status |
 |---|---|---|
@@ -304,7 +314,8 @@ docs/           design notes, images and evaluation reports
 - The vision pipeline uses one camera view, so hidden objects cannot be found, and it assumes the
   highest surface in a detection box belongs to the object (see the failure analysis).
 - The RL policies use exact positions rather than camera images, on the one-cube task.
-- SmolVLA was fine-tuned on 100 scripted demonstrations only; it does not follow the instruction.
+- SmolVLA was fine-tuned on 100 scripted demonstrations only; it does not follow the instruction
+  (each colour word shifts the reach by a fixed amount instead of picking out a cube).
 - The perception noise in the stacking ablation is drawn fresh at every look; a real detector's
   errors are partly systematic, which retries would not fix.
 
