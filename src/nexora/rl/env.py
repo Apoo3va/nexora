@@ -12,8 +12,13 @@ Action (4 values in [-1, 1]):
     change of the commanded gripper position x, y, z (at most MAX_STEP_M per step) and grip
     (> 0 closes). The commanded position is held between actions, like a real position
     controller, and is part of the observation, so the agent sees everything that matters.
-Reward (dense, staged):
-    reaching the cube, lifting it, carrying it over the target, and a bonus on success.
+Reward (potential-based shaping, Ng et al. 1999, plus a success bonus):
+    progress towards reaching the cube, lifting it and carrying it over the target, i.e.
+    GAMMA * potential(next state) - potential(state). Paying for *progress* rather than for
+    *being* in a good state matters: an earlier version paid about 3 per step for holding the
+    cube above the target, so hovering there forever was worth far more than finishing (5 once,
+    then the episode ends), and SAC learned not to finish. The potential must also never drop
+    on the way to success (see `_potential`).
 """
 
 from __future__ import annotations
@@ -39,7 +44,36 @@ MAX_STEP_M = 0.03  # largest change of the commanded gripper position per action
 MAX_LEAD_M = 0.02  # the command may run at most this far ahead of the real gripper
 MAX_STEPS = 200  # 20 seconds per episode (a scripted pick-and-place takes about 14 s)
 LIFTED_M = 0.03  # cube counts as lifted when its bottom is this far above the table
-SUCCESS_BONUS = 5.0
+SUCCESS_BONUS = 10.0
+GAMMA = 0.99  # discount used by the shaping; train with the same gamma
+# Fixed input scaling for the networks, chosen from the workspace geometry (not from data):
+# (observation - OBS_CENTER) / OBS_SCALE puts every value roughly in [-3, 3]. Without it the last
+# few centimetres of a placement are differences of about 0.01 that a network barely sees.
+_POS_CENTER, _POS_SCALE = [0.15, 0.0, TABLE_TOP_Z + 0.1], [0.1, 0.15, 0.15]
+OBS_CENTER = np.array(
+    _POS_CENTER
+    + [0.065]
+    + _POS_CENTER
+    + [0, 0, 0]
+    + _POS_CENTER[:2]
+    + [0, 0]
+    + [0.05]
+    + [0, 0]
+    + _POS_CENTER,
+    dtype=np.float32,
+)
+OBS_SCALE = np.array(
+    _POS_SCALE
+    + [0.015]
+    + _POS_SCALE
+    + [0.05, 0.05, 0.1]
+    + _POS_SCALE[:2]
+    + [0.1, 0.1]
+    + [0.05]
+    + [1, 1]
+    + _POS_SCALE,
+    dtype=np.float32,
+)
 # Workspace the gripper may move in (world frame, metres): above the reachable table area.
 WORKSPACE_LOW = np.array([-0.15, -0.35, TABLE_TOP_Z + 0.005])
 WORKSPACE_HIGH = np.array([0.40, 0.35, TABLE_TOP_Z + 0.35])
@@ -89,13 +123,15 @@ class PickPlaceEnv(gym.Env):
     def _lifted(self) -> bool:
         return self.task.cube_position()[2] - (TABLE_TOP_Z + CUBE_HALF_SIZE) > LIFTED_M
 
-    def _reward(self, released: bool) -> tuple[float, bool]:
+    def _potential(self) -> float:
+        """How far along the task is (0-3). Rises as the gripper nears the cube, the cube is
+        lifted, and the cube nears the target. Once the cube is over the target, being lifted
+        stops counting, so lowering it onto the target does not look like losing progress."""
         g, c, t = self._gripper(), self.task.cube_position(), self.task.target_position()
         reach = 1.0 - np.tanh(10.0 * np.linalg.norm(c - g))
+        over_target = 1.0 - np.tanh(10.0 * np.linalg.norm(t[:2] - c[:2]))
         lifted = float(self._lifted())
-        carry = lifted * (1.0 - np.tanh(10.0 * np.linalg.norm(t[:2] - c[:2])))
-        success = self.task.is_success() and released  # cube resting on the target, let go
-        return float(reach + lifted + carry + (SUCCESS_BONUS if success else 0.0)), success
+        return float(reach + lifted * (1.0 - over_target) + 2.0 * over_target)
 
     # --- gym API -------------------------------------------------------------------------
     def reset(self, *, seed: int | None = None, options: dict | None = None):
@@ -111,6 +147,7 @@ class PickPlaceEnv(gym.Env):
         self.data.ctrl[GRIPPER_ACTUATOR] = GRIPPER_OPEN
         self._command = self._gripper()
         self._steps = 0
+        self._phi = self._potential()
         return self._obs(), {"scene_seed": int(scene_seed)}
 
     def step(self, action):
@@ -130,10 +167,12 @@ class PickPlaceEnv(gym.Env):
             self.data.ctrl[:7] = start + (i / n) * (q_goal - start)
             mujoco.mj_step(self.model, self.data)
         self._steps += 1
-        reward, success = self._reward(released=action[3] <= 0)
-        cube = self.task.cube_position()
-        fell = cube[2] < TABLE_TOP_Z - 0.05  # knocked off the table
+        success = self.task.is_success() and action[3] <= 0  # resting on the target, let go
+        fell = self.task.cube_position()[2] < TABLE_TOP_Z - 0.05  # knocked off the table
         terminated = bool(success or fell)
+        phi = 0.0 if terminated else self._potential()  # the end of an episode has potential 0
+        reward = GAMMA * phi - self._phi + (SUCCESS_BONUS if success else 0.0)
+        self._phi = phi
         truncated = self._steps >= MAX_STEPS
         info = {"is_success": success, "placement_error_m": self.task.placement_error()}
         return self._obs(), reward, terminated, truncated, info
